@@ -39,6 +39,9 @@
   --area-eu: #8F6D00;
   --area-apac: #8C58AC;
   --area-row: #B4B9BE;
+
+  --water-direct: #0ea5e9;
+  --water-indirect: #1d4ed8;
 }
 
 /* 2. Base
@@ -669,6 +672,12 @@ a:hover {
   pointer-events: none;
 }
 
+#chart-bar .bar-value.bar-value--increase {
+  fill: var(--paper);
+  font-size: 9.5px;
+  pointer-events: none;
+}
+
 #chart-bar .bar-rect {
   stroke: rgba(37, 40, 42, 0.35);
   stroke-width: 0.6;
@@ -793,7 +802,7 @@ a:hover {
   margin: auto;
 }
 
-/* Figure 3 — Grouped bar chart (allineato a Figure 1 e 2) */
+/* Figure 3 — Grouped bar chart */
 #chart-grouped {
   display: block;
   min-height: 0;
@@ -1777,3 +1786,81 @@ a:hover {
 .sankey-net    { --sankey-color: var(--area-apac); }
 .sankey-infra  { --sankey-color: #C07A00; }
 .sankey-node   { fill: var(--sankey-color); }
+
+/* Figure 8 */
+
+#chart-water-us.chart-frame {
+  min-height: 0;
+}
+
+.water-seg-title {
+  fill: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.water-seg {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.15s ease;
+}
+
+.water-seg:focus,
+.water-seg:focus-visible {
+  outline: none;
+}
+
+.water-seg.is-dimmed {
+  opacity: 0.35;
+}
+
+.water-seg.water-direct {
+  fill: var(--water-direct);
+}
+
+.water-seg.water-indirect {
+  fill: var(--water-indirect);
+}
+
+.chart-frame svg text.water-inside-pct {
+  fill: var(--paper);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.water-inside-dashed-line {
+  stroke: var(--paper);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+.water-total-bracket {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.chart-frame svg text.water-total-hero {
+  fill: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.water-bubble-box,
+.water-bubble-tip {
+  fill: var(--ink);
+}
+
+.chart-frame svg text.water-bubble-text {
+  fill: var(--paper);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.chart-frame svg text.water-bubble-sub {
+  font-size: 0.75rem;
+  font-weight: 500;
+  opacity: 0.92;
+}

@@ -112,12 +112,12 @@ export async function render(sectionRoot) {
     .attr("transform", d => `translate(0,${y(d.area)})`);
 
   rowGroups.append("text")
-    .attr("class", "bar-label")
-    .attr("x", -10)
+    .attr("class", "bar-value bar-value--baseline")
+    .attr("x", d => x(d.twh_2024) / 2)
     .attr("y", y.bandwidth() / 2)
     .attr("dy", "0.35em")
-    .attr("text-anchor", "end")
-    .text(d => d.area);
+    .attr("text-anchor", "middle")
+    .text(d => fmtTwh(d.twh_2024));
 
   rowGroups.append("rect")
     .attr("class", d => `bar-baseline waffle-${slug(d)}`)
@@ -131,12 +131,12 @@ export async function render(sectionRoot) {
     .attr("width", d => x(d.twh_2030_base) - x(d.twh_2024));
 
   rowGroups.append("text")
-    .attr("class", "bar-value bar-value--baseline")
-    .attr("x", d => x(d.twh_2024) / 2)
+    .attr("class", "bar-value bar-value--increase")
+    .attr("x", d => x(d.twh_2024) + (x(d.twh_2030_base) - x(d.twh_2024)) / 2)
     .attr("y", y.bandwidth() / 2)
     .attr("dy", "0.35em")
     .attr("text-anchor", "middle")
-    .text(d => fmtTwh(d.twh_2024));
+    .text(d => `+${fmtTwh(d.increase_twh)}`);
 
   rowGroups.append("text")
     .attr("class", "bar-value")

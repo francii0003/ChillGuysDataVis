@@ -1,0 +1,3 @@
+component,billion_liters,billion_gallons_est,twh_2023,liters_per_kwh,share_of_total_pct,hyperscale_colocation_share_pct
+Direct (on site),66.0,17.4,176,0.38,7.7,84
+Indirect (electricity),795.5,210.2,176,4.52,92.3,

@@ -1864,3 +1864,10 @@ a:hover {
   font-weight: 500;
   opacity: 0.92;
 }
+
+/* Time & Distribution page
+   -------------------------------------------------------------------------- */
+#time-distribution-figures .chart-frame {
+  padding: clamp(0.6rem, 2vw, 1.6rem);
+}
+

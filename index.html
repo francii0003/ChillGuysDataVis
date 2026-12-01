@@ -23,6 +23,7 @@
         <ul>
           <li><a href="index.html" aria-current="page">Introduction</a></li>
           <li><a href="comparison.html">Comparison</a></li>
+          <li><a href="time-distribution.html">Time &amp; Distribution</a></li>
         </ul>
       </nav>
     </div>
@@ -59,15 +60,17 @@
         <p class="prose">General readers who are curious and informed but not experts, such as students and citizens. Technical terms (data center, TWh, water withdrawal versus consumption) are explained in plain language, and uncertainty is always shown openly.</p>
 
         <h3>1.3 Data at hand</h3>
-        <p class="prose">The charts published so far rely on four sources. Each chart states exactly which data it uses and what the data cannot tell.</p>
+        <p class="prose">The charts rely on multiple public datasets and studies, with each visualization stating its exact scope, timeframe and limitations:</p>
         <ul class="source-list prose">
           <li><a href="https://www.iea.org/data-and-statistics/data-product/energy-and-ai">IEA, Energy and AI</a>: electricity consumption of data centers by world region in 2020&ndash;2024, with a Base Case projection to 2030. It covers all data centers, not only those used for AI.</li>
-          <li><a href="https://epoch.ai/data/data-centers">Epoch AI, Frontier Data Centers</a>: location, power, owners and users of large AI data centers, built from public sources and satellite imagery. It is a selection of the largest sites, not a census.</li>
+          <li><a href="https://epoch.ai/data/data-centers">Epoch AI, Frontier Data Centers</a> &amp; <a href="https://epoch.ai/data/ai-models-documentation/downloads">Frontier AI Models</a>: location, power, owners and users of large AI data centers, alongside compute, hardware and training metadata for frontier models.</li>
           <li><a href="https://ember-energy.org/data/yearly-electricity-data/">Ember, Yearly Electricity Data</a>: electricity generation, mix and carbon intensity of national grids. It shows how clean the power is in the countries that host the data centers.</li>
           <li><a href="https://eta-publications.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report">Lawrence Berkeley National Laboratory, 2024 United States Data Center Energy Usage Report</a>: US data center electricity use from 2014 with scenarios to 2028, plus direct water consumption estimates.</li>
+          <li><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">Stanford AI Index 2026</a>: trends in frontier model training compute and estimated carbon emissions, hardware efficiency (FLOP/s per watt) and training power draw.</li>
+          <li><a href="https://arxiv.org/abs/2508.15734">Measuring the Environmental Impact of Delivering AI at Google Scale</a> &amp; <a href="https://dl.acm.org/doi/10.1145/3724499">Making AI Less Thirsty</a>: inference energy, emissions and water estimates across measurement boundaries, tasks and locations.</li>
+          <li><a href="https://dl.acm.org/doi/10.1145/3632775.3661962">OSF Water Sustainability Dataset (2019&ndash;2023)</a> &amp; <a href="https://dl.acm.org/doi/10.1145/3715335.3735483">Africa Data Center Water Efficiency Dataset</a>: hourly/seasonal direct and indirect water usage effectiveness (WUE), weather and grid fuel-mix data across climates and countries.</li>
         </ul>
-        <p class="prose">Further sources will be added in later pages, including the <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">Stanford AI Index 2026</a>, Google&rsquo;s <a href="https://arxiv.org/html/2508.15734v1">measurement of AI inference at scale</a>, <a href="https://dl.acm.org/doi/10.1145/3724499">&ldquo;Making AI Less Thirsty&rdquo;</a>, ...</p>
-        <p class="note">Most figures on data centers do not separate AI workloads from other uses, and per-prompt water estimates vary with the model, the prompt and the location. The visualizations flag these limits where they matter.</p>
+        <p class="note">Most figures on data centers do not separate AI workloads from other uses, and per-prompt water estimates vary with the model, the prompt, the measurement boundary and the location. The visualizations flag these limits where they matter.</p>
       </div>
     </section>
 
@@ -79,13 +82,19 @@
       </div>
     </section>
 
+    <section class="report-section" id="time-distribution" aria-labelledby="time-distribution-title">
+      <div class="container">
+        <h2 id="time-distribution-title">3 Time and Distribution charts</h2>
+        <p class="prose">What is the hidden footprint of training and running AI models, across carbon and water, and why do estimates vary so much? A zoom-in look at AI's carbon and water footprint, from frontier training and hardware power to per-prompt water comparisons and seasonal shifts.</p>
+        <p><a class="page-link" href="time-distribution.html">Open the time and distribution charts</a></p>
+      </div>
+    </section>
+
     <section class="report-section" id="next" aria-labelledby="next-title">
       <div class="container">
-        <h2 id="next-title">3 Coming next</h2>
-        <p class="prose">One new page is added roughly every week, following the course:</p>
+        <h2 id="next-title">4 Coming next</h2>
+        <p class="prose">Remaining views to be added in upcoming milestones:</p>
         <ul class="prose">
-          <li>Distributions</li>
-          <li>Change over time and event timelines</li>
           <li>Spatial information on maps</li>
           <li>Infographic summaries combining icons and numbers</li>
           <li>Network visualization (optional)</li>
@@ -98,9 +107,8 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>Data: IEA, Epoch AI, Ember, LBNL. See each chart for the exact dataset, year and limitations.</p>
+      <p>Data: IEA, Epoch AI, Ember, LBNL, Stanford AI Index 2026, Google, Li et al., OSF &amp; COMPASS '25 water datasets. See each chart for the exact dataset, year and limitations.</p>
       <p>Chill Guys, Data Visualization project, University of Genoa. Colours and fonts follow the UniGe visual identity (<a href="https://id.unige.it">id.unige.it</a>).</p>
-      <!-- TODO: add the official UniGe logo from id.unige.it/download (put it in an img/ folder). -->
     </div>
   </footer>
 </body>

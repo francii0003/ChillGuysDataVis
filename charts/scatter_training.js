@@ -25,15 +25,14 @@ export const section = `<section class="chart-section" id="scatter-training" ari
         </figure>
         <div class="takeaway">
           <p class="takeaway-figure">72,816 t <strong class="takeaway-subfigure">Grok 4 (2025)</strong></p>
-          <p class="takeaway-text">Estimated training emissions for a single model: more than <strong>1,000 cars</strong> and more than <strong>10,000 people</strong> living on our planet for a year.</p>
+          <p class="takeaway-text">Estimated training emissions for a single model: <a href="https://arxiv.org/pdf/1906.02243">more than <strong>1,000 cars</strong> and more than <strong>10,000 people</strong> living on our planet for a year</a> (Strubell et al.).</p>
         </div>
         <div class="chart-text">
           <p><strong>Training compute (FLOP)</strong> measures the total number of floating-point arithmetic operations executed to train a model from scratch. Across the dataset, training compute climbs steeply over just a few years, from 10<sup>17</sup>-10<sup>18</sup> FLOP in the early days to 5 × 10<sup>26</sup> FLOP for Grok 4, driving surging electricity demand and hardware scale.</p>
           <p>The same upward curve appears in estimated <strong>training emissions (tCO<sub>2</sub>e)</strong>: in just a few years, estimated emissions jump from <strong>RoBERTa Large</strong> (2019, <strong>5.50 tCO<sub>2</sub>e</strong>, roughly one person's annual emissions) to <strong>Grok 4</strong> (2025, <strong>72,816 tCO<sub>2</sub>e</strong>), exceeding <strong>1,000 car lifetimes</strong> and <strong>10,000 people</strong> on Earth for a year.</p>
           <p><strong>The water side on GPT-3:</strong> For the models where water data is available, <strong>GPT-3</strong> alone accounts for an estimated <strong>5.44 million liters</strong> of water, roughly <strong>2.2 Olympic-sized swimming pools</strong> (at 2.5 million liters each), with most of it (4.73M L) tied to off-site electricity generation rather than on-site cooling (0.71M L).</p>
           <p><strong>Our Critique:</strong> Because both axes use a logarithmic scale, an apparently steady climb actually hides an <strong>exponential</strong> acceleration: from GPT-3 (588 tCO<sub>2</sub>e) to Grok 4 (72,816 tCO<sub>2</sub>e) alone, estimated emissions multiply by roughly <strong>124×</strong> and compute by nearly <strong>1,600×</strong>. If this trajectory continues unchecked, the environmental burden of frontier training runs will become increasingly alarming and harder to reconcile with grid limits, carbon goals, and water sustainability.</p>
-          <p>This steep and potentially exponential leap brings us straight to <a href="#">the next bottleneck</a>: why do emissions keep rising so alarmingly, even though, at least in theory, chips improve generation after generation? </p>
-          </div>
+          <p>Moving from massive training runs to everyday inference brings us straight to <a href="#prompt_energy_carbon">the next question</a>: how much energy and carbon does a single prompt actually use, and why do estimates shift so sharply across models and years?</p>          </div>
       </div>
     </section>`;
 

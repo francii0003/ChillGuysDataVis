@@ -2075,166 +2075,310 @@ a:hover {
   color: #fde68a;
 }
 
-/* Figure 10 — Bubble chart: Chip generation, cluster size & total power */
-#chart-cluster-power {
+/* Figure 10 — Medium-length prompt energy & carbon (2024–2025) */
+#chart-prompt_energy_carbon {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: stretch;
 }
 
-.fig10-legend-bar {
+.fig10-hud {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem 0.45rem;
+  justify-content: space-between;
+  gap: 0.45rem;
   margin-bottom: 0.55rem;
 }
 
-.fig10-gen-pill {
+.fig10-controls {
   display: inline-flex;
-  align-items: center;
+  flex-wrap: wrap;
   gap: 0.35rem;
-  padding: 0.22rem 0.55rem;
+}
+
+.fig10-btn {
+  appearance: none;
   border: 1px solid var(--rule);
   border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+  font-family: var(--body-font);
+  font-size: 0.75rem;
   background: var(--paper);
   color: var(--ink);
-  font: inherit;
-  font-size: 0.72rem;
   cursor: pointer;
-  transition: background-color 130ms ease, border-color 130ms ease, opacity 130ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-.fig10-gen-pill:hover {
-  border-color: var(--ink);
-}
-
-.fig10-gen-pill[aria-pressed="true"] {
-  background: var(--tint);
+.fig10-btn:hover {
   border-color: var(--green);
+}
+
+.fig10-btn[aria-pressed="true"] {
   font-weight: 600;
-}
-
-.fig10-swatch {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  flex: 0 0 9px;
-}
-
-.fig10-gen-watt {
-  color: var(--muted);
-  font-size: 0.68rem;
-}
-
-.fig10-size-hint {
-  margin-left: auto;
-  font-size: 0.72rem;
-  color: var(--muted);
+  background: var(--green);
+  color: var(--paper);
+  border-color: var(--green);
 }
 
 .fig10-svg {
   width: 100%;
   height: auto;
   display: block;
+  overflow: visible;
 }
 
-.chart-frame svg text.fig10-model-label {
-  font-size: 0.62rem;
-  font-weight: 600;
-  fill: var(--ink);
-  pointer-events: none;
-  transition: opacity 130ms ease;
-}
-
-.chart-frame svg text.fig10-model-label.is-dimmed {
-  opacity: 0.2;
-}
-
-.chart-frame svg text.fig10-ref-text {
-  font-size: 0.6rem;
+.fig10-svg .axis-label {
+  font-size: 0.8rem;
   fill: var(--muted);
 }
 
-.fig10-ref-line {
-  stroke: var(--red);
-  stroke-opacity: 0.45;
+.fig10-base {
+  stroke: var(--rule);
+  stroke-width: 1.25;
+}
+
+.fig10-bar {
+  fill: var(--water-direct);
+  transition: opacity 140ms ease, fill 140ms ease;
+}
+
+.fig10-bar.is-mode-co2 {
+  fill: var(--green);
+}
+
+.fig10-bar.is-selected {
+  stroke: var(--ink);
+  stroke-width: 1.75;
+}
+
+.chart-frame svg text.fig10-bar-val {
+  font-size: 0.58rem;
+  font-weight: 600;
+  fill: var(--water-indirect);
+  pointer-events: none;
+}
+
+.chart-frame svg text.fig10-bar-val.is-mode-co2 {
+  fill: var(--green-deep);
+}
+
+.fig10-yr-divider {
+  stroke: var(--rule);
   stroke-width: 1;
-  stroke-dasharray: 4 3;
 }
 
-.fig10-bubble {
-  cursor: pointer;
-  fill-opacity: 0.78;
-  stroke: #0f172a;
-  stroke-width: 1;
-  transition: opacity 130ms ease, stroke-width 130ms ease;
+.chart-frame svg text.fig10-yr-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  fill: var(--ink);
 }
 
-.fig10-bubble:hover {
-  fill-opacity: 0.95;
-  stroke-width: 1.6;
+.chart-frame svg text.fig10-x-lbl {
+  font-size: 0.62rem;
+  fill: var(--ink);
 }
 
-.fig10-bubble.is-dimmed {
-  opacity: 0.14;
+.chart-frame svg text.fig10-x-lbl.is-selected {
+  font-weight: 700;
+  fill: var(--green-deep);
 }
 
-.fig10-bubble.is-selected {
-  fill-opacity: 1;
-  stroke: #0f172a;
+/* 2024 vs 2025 side-by-side boxplot + jittered dots */
+.fig10-whisker {
+  stroke: var(--ink);
+  stroke-width: 1.3;
+}
+
+.fig10-box {
+  stroke: var(--ink);
+  stroke-width: 1.3;
+  fill-opacity: 0.25;
+}
+
+.fig10-box.is-yr-2024 {
+  fill: var(--water-direct);
+}
+
+.fig10-box.is-yr-2025 {
+  fill: var(--green);
+}
+
+.fig10-median {
+  stroke: var(--ink);
   stroke-width: 2.2;
 }
 
-.fig10-hover-bubble {
-  position: absolute;
-  z-index: 12;
-  pointer-events: none;
+.chart-frame svg text.fig10-median-lbl {
+  font-size: 0.7rem;
   font-weight: 600;
-  transition: opacity 110ms ease;
+  fill: var(--muted);
 }
 
-.fig10-point-callout {
-  position: absolute;
-  z-index: 15;
-  max-width: 270px;
-  padding: 0.55rem 0.7rem;
-  border-radius: 7px;
-  background: rgba(15, 23, 42, 0.95);
-  color: #f8fafc;
-  font-size: 0.76rem;
-  line-height: 1.38;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+.fig10-jitter-pt {
+  stroke: var(--paper);
+  stroke-width: 1.2;
+  fill-opacity: 0.9;
 }
 
-.fig10-callout-head {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  margin-bottom: 0.25rem;
-  padding-right: 1.1rem;
+.fig10-jitter-pt.is-yr-2024 {
+  fill: var(--water-indirect);
+}
+
+.fig10-jitter-pt.is-yr-2025 {
+  fill: var(--green-deep);
+}
+
+.fig10-jitter-pt.is-selected {
+  stroke: var(--ink);
+  stroke-width: 2;
+  fill: var(--yellow);
+}
+
+/* Figure 11 — Medium-length prompt water consumption (2024–2025) */
+#chart-prompt_water {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
 }
 
-.fig10-callout-head span {
-  opacity: 0.72;
-  font-size: 0.72rem;
+.fig11-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.65rem;
 }
 
-.fig10-callout-close {
-  position: absolute;
-  right: -3px;
-  top: -3px;
-  border: none;
-  background: transparent;
-  color: #f8fafc;
-  font-size: 0.95rem;
-  line-height: 1;
+.fig11-controls {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.fig11-btn {
+  appearance: none;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+  font-family: var(--body-font);
+  font-size: 0.75rem;
+  background: var(--paper);
+  color: var(--ink);
   cursor: pointer;
-  opacity: 0.82;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-.fig10-callout-close:hover {
-  opacity: 1;
+.fig11-btn:hover {
+  border-color: var(--water-indirect);
+}
+
+.fig11-btn[aria-pressed="true"] {
+  font-weight: 600;
+  background: var(--water-indirect);
+  color: var(--paper);
+  border-color: var(--water-indirect);
+}
+
+.fig11-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.fig11-svg .axis-label {
+  font-size: 0.8rem;
+  fill: var(--muted);
+}
+
+.fig11-base {
+  stroke: var(--rule);
+  stroke-width: 1.25;
+}
+
+.fig11-bar {
+  fill: var(--water-direct);
+  transition: opacity 140ms ease, fill 140ms ease;
+}
+
+.chart-frame svg text.fig11-bar-val {
+  font-size: 0.58rem;
+  font-weight: 600;
+  fill: var(--water-indirect);
+  pointer-events: none;
+}
+
+.fig11-yr-divider {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.chart-frame svg text.fig11-yr-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.chart-frame svg text.fig11-x-lbl {
+  font-size: 0.62rem;
+  fill: var(--ink);
+}
+
+.chart-frame svg text.fig11-x-lbl.is-compact {
+  font-size: 0.52rem;
+}
+
+/* 2024 vs 2025 side-by-side water boxplot + jittered dots */
+.fig11-whisker {
+  stroke: var(--ink);
+  stroke-width: 1.3;
+}
+
+.fig11-box {
+  stroke: var(--ink);
+  stroke-width: 1.3;
+  fill-opacity: 0.25;
+}
+
+.fig11-box.is-yr-2024 {
+  fill: var(--water-direct);
+}
+
+.fig11-box.is-yr-2025 {
+  fill: var(--water-indirect);
+}
+
+.fig11-median {
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+
+.chart-frame svg text.fig11-median-lbl {
+  font-size: 0.7rem;
+  font-weight: 600;
+  fill: var(--muted);
+}
+
+.fig11-jitter-pt {
+  stroke: var(--paper);
+  stroke-width: 1.2;
+  fill-opacity: 0.9;
+}
+
+.fig11-jitter-pt.is-yr-2024 {
+  fill: var(--water-direct);
+}
+
+.fig11-jitter-pt.is-yr-2025 {
+  fill: var(--water-indirect);
+}
+
+.fig11-jitter-pt.is-selected {
+  stroke: var(--ink);
+  stroke-width: 2;
+  fill: var(--yellow);
 }

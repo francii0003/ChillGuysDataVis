@@ -1,12 +1,13 @@
 const CSV_PATH = "data/11_prompt_water.csv";
 const YEARS = [2024, 2025];
 const TOP_N = 15;
+const WATER_REF_ML = 100;
+const WATER_REF_LABEL = "100 mL · ~half a small glass";
 
 export const section = `<section class="chart-section" id="prompt_water" aria-labelledby="prompt_water-title">
       <div class="container">
         <h2 id="prompt_water-title">How much water do medium-length prompts require across 2024 and 2025 models?</h2>
-        <p class="chart-lede">Across the 2024-2025 top-15 annual benchmarks for <strong>medium-length prompts</strong> (~1,000 input and 1,000 output tokens), median total water demand rises from <strong>23.56 mL</strong> to <strong>34.08 mL</strong> in a single year—reaching up to <strong>188.99 mL</strong> per prompt on reasoning models.</p>
-        <figure class="figure">
+        <p class="chart-lede">Across the 2024-2025 top-15 annual benchmarks for <strong>medium-length prompts</strong> (~1,000 input and 1,000 output tokens), median total water demand rises from <strong>23.56 mL</strong> to <strong>34.08 mL</strong> in a single year, reaching up to <strong>188.99 mL</strong> per prompt on reasoning models, roughly equivalent to a full glass of water!</p>        <figure class="figure">
           <div class="chart-frame" id="chart-prompt_water">
             <p class="chart-placeholder">Loading chart…</p>
           </div>
@@ -14,14 +15,14 @@ export const section = `<section class="chart-section" id="prompt_water" aria-la
             <p class="figure-title"><strong>Figure 11.</strong> Estimated total water consumption per medium-length prompt across the top 15 models in 2024 and 2025.</p>
             <details class="chart-data-details">
               <summary class="chart-data-summary">
-                <span><strong>Data:</strong> How Hungry is AI? (Jegham et al., 2025)</span>
+                <span><strong>Data:</strong> How Hungry is AI?</span>
                 <span aria-hidden="true">·</span>
                 <a href="${CSV_PATH}" download>Download CSV</a>
                 <span aria-hidden="true">·</span>
                 <span class="notes-toggle">Notes <span class="plus-icon" aria-hidden="true">+</span></span>
               </summary>
               <p class="chart-note">
-                <strong>Scope &amp; breakdown:</strong> Total water (<code>total_ml</code>) combines direct onsite data-center cooling (<code>onsite_ml</code>) and indirect water used in electricity generation (<code>electricity_ml</code>) for standardized medium-length prompts (~1,000 input / 1,000 output tokens, Oct 26, 2025 snapshot). <br>
+                Total water (<code>total_ml</code>) combines direct onsite data-center cooling (<code>onsite_ml</code>) and indirect water used in electricity generation (<code>electricity_ml</code>) for standardized medium-length prompts (~1,000 input / 1,000 output tokens, Oct 26, 2025 snapshot, Jegham et Al.). <br>
                 Shows the top 15 models per release year (2024 and 2025; 30 rows total). In the boxplot view, hover or click any point to inspect the onsite vs. electricity split.
               </p>
             </details>
@@ -29,12 +30,13 @@ export const section = `<section class="chart-section" id="prompt_water" aria-la
         </figure>
         <div class="takeaway">
           <p class="takeaway-figure">+10.52 mL<strong class="takeaway-subfigure">23.56 → 34.08 mL per prompt</strong></p>
-          <p class="takeaway-text">In just one year (2024 → 2025), median water demand among top-15 models jumps by <strong>45%</strong>—and heavy reasoning runs like <strong>o3-pro</strong> (188.99 mL) consume more than a third of a 500 mL water bottle in a single response.</p>
+          <p class="takeaway-text">In just one year (2024 → 2025), median water demand among top-15 models jumps by <strong>45%</strong>. Furthermore, heavy reasoning runs like <strong>o3-pro</strong> (188.99 mL) consume more than a third of a 500 mL water bottle in a single response.</p>
         </div>
         <div class="chart-text">
-          <p><strong>Same pattern as energy and carbon:</strong> Keeping the exact same medium-length prompt yardstick (~750 words in, ~750 words out), water demand climbs sharply between 2024 and 2025 among the top 15 models per year, with the median rising from <strong>23.56 mL</strong> to <strong>34.08 mL</strong>.</p>
-          <p><strong>Indirect electricity water dominates:</strong> Across these top models, the vast majority of water demand comes from off-site electricity generation rather than direct server cooling—so power-hungry reasoning runs and water-intensive grids compound each other.</p>
-          <p><strong>Our Critique:</strong> Even within the top 15 per year, single-prompt averages span from <strong>9.99 mL</strong> (<strong>DeepSeek V3 (Azure)</strong> in 2024) up to <strong>188.99 mL</strong> (<strong>o3-pro</strong> in 2025), reflecting large differences in token generation and regional grid/cooling profiles.</p>
+          <p><strong>Same pattern as energy and carbon:</strong> Keeping the exact same medium-length prompt yardstick, water demand climbs sharply between 2024 and 2025 among the top 15 models per year, with the median rising from <strong>23.56 mL</strong> to <strong>34.08 mL</strong>.</p>
+          <p><strong>Indirect electricity water dominates:</strong> As we already saw in <a href="comparison.html#water_us">Figure 8</a>, across these top models the vast majority of water demand comes from off-site electricity generation rather than direct server cooling, so power-hungry reasoning runs and water-intensive grids compound each other.</p>
+          <p>On the most water-intensive models, a single medium-length prompt alone consumes nearly a standard drinking glass (~200 mL), led by <strong>OpenAI&rsquo;s o3-pro</strong> (<strong>188.99 mL</strong>) and <strong>DeepSeek&rsquo;s DeepSeek V3.2 Exp</strong>, well above the <strong>100 mL</strong> half-glass benchmark.</p>
+          <p>Now that we have seen how models compare on a single standardized prompt, <a href="#openai_o3pro">the next chart</a> zooms in on <strong>one single model</strong> (<strong>OpenAI o3-pro</strong>) to show how water consumption changes depending on what we actually ask our favorite GenAI to do, from a quick factual question to a full study or coding session.</p>
         </div>
       </div>
     </section>`;
@@ -69,6 +71,42 @@ function deterministicJitter(str, idx) {
     h = Math.imul(h, 16777619);
   }
   return (((h >>> 0) / 4294967295) - 0.5) * 2;
+}
+
+function drawWaterRefBenchmark(parentG, { innerW, y, align }) {
+  parentG.append("line")
+    .attr("class", "fig11-ref-line")
+    .attr("x1", 0)
+    .attr("x2", innerW)
+    .attr("y1", y)
+    .attr("y2", y);
+
+  const badge = parentG.append("g")
+    .attr("class", "fig11-ref-badge");
+
+  const iconG = badge.append("g")
+    .attr("class", "fig11-ref-icon");
+
+  // Crisp 12x12 drinking glass icon with water fill
+  iconG.append("path")
+    .attr("d", "M2.5 1.5h7l-1.1 9a1.3 1.3 0 0 1-1.3 1.1H4.9a1.3 1.3 0 0 1-1.3-1.1L2.5 1.5Z");
+  iconG.append("path")
+    .attr("class", "fig11-ref-icon-fill")
+    .attr("d", "M3.1 5.5h5.8l-.6 5a.8.8 0 0 1-.8.7H4.7a.8.8 0 0 1-.8-.7l-.8-5Z");
+
+  const txt = badge.append("text")
+    .attr("class", "fig11-ref-lbl")
+    .attr("x", 16)
+    .attr("y", 9.5)
+    .text(WATER_REF_LABEL);
+
+  const textW = txt.node().getComputedTextLength
+    ? txt.node().getComputedTextLength()
+    : WATER_REF_LABEL.length * 5.6;
+  const totalW = 16 + textW;
+  const xPos = align === "left" ? 6 : Math.max(6, innerW - totalW - 4);
+
+  badge.attr("transform", `translate(${xPos}, ${y - 15})`);
 }
 
 export async function render(sectionRoot) {
@@ -236,6 +274,12 @@ export async function render(sectionRoot) {
       .attr("y1", v => yScale(v))
       .attr("y2", v => yScale(v));
 
+    drawWaterRefBenchmark(gridG, {
+      innerW,
+      y: yScale(WATER_REF_ML),
+      align: "right"
+    });
+
     gridG.append("line")
       .attr("class", "fig11-base")
       .attr("x1", 0)
@@ -295,7 +339,7 @@ export async function render(sectionRoot) {
     g.selectAll("rect.fig11-bar")
       .data(barPositions, d => d.key)
       .join("rect")
-      .attr("class", "fig11-bar")
+      .attr("class", d => `fig11-bar ${d.year === 2024 ? "is-yr-2024" : "is-yr-2025"}`)
       .attr("x", d => d.x)
       .attr("y", d => yScale(d.total))
       .attr("width", d => d.w)
@@ -307,7 +351,7 @@ export async function render(sectionRoot) {
     g.selectAll("text.fig11-bar-val")
       .data(barPositions, d => d.key)
       .join("text")
-      .attr("class", "fig11-bar-val")
+      .attr("class", d => `fig11-bar-val ${d.year === 2024 ? "is-yr-2024" : "is-yr-2025"}`)
       .attr("x", d => d.x + d.w / 2)
       .attr("y", d => yScale(d.total) - 5)
       .attr("text-anchor", rotateValues ? "start" : "middle")
@@ -367,6 +411,12 @@ export async function render(sectionRoot) {
       .attr("x2", innerW)
       .attr("y1", v => yScale(v))
       .attr("y2", v => yScale(v));
+
+    drawWaterRefBenchmark(g, {
+      innerW,
+      y: yScale(WATER_REF_ML),
+      align: "left"
+    });
 
     g.append("g")
       .attr("class", "axis axis-y")

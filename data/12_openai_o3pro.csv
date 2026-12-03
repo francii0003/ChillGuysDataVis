@@ -1,0 +1,8 @@
+id,scenario,subtitle,token_profile,water_ml,glasses_200ml,is_benchmark
+quick_question,Quick factual question,"Short Q&A (~100 in · 200 out tokens)",Short,37.80,0.19,false
+work_email,Draft a work email,"Polite email (~250 in · 350 out tokens)",Short-Medium,66.15,0.33,false
+translate_page,Translate & polish a 1-page text,"~500 words (~700 in · 700 out tokens)",Medium-Light,132.29,0.66,false
+medium_prompt,Medium-length prompt (Fig. 11 benchmark),"~750 words in & out (1000 in · 1000 out tokens)",Medium,188.99,0.94,true
+code_debug,Write & debug ~150 lines of code,"Code + explanation (~1500 in · 1500 out tokens)",Medium-Heavy,283.49,1.42,false
+long_pdf,Analyze a long PDF or report,"~15 pages (~10000 in · 1500 out tokens)",Long,415.78,2.08,false
+study_session,30-min study or coding chat,"10 medium prompts in one session",Session (10x Medium),1889.90,9.45,false

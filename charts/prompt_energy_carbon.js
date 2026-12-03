@@ -32,7 +32,8 @@ export const section = `<section class="chart-section" id="prompt_energy_carbon"
         <div class="chart-text">
           <p><strong>What &ldquo;medium-length prompt&rdquo; means:</strong> In the Stanford AI Index 2026 (Jegham et al., 2025), a &ldquo;medium-length prompt&rdquo; is standardized as <strong>~1,000 input tokens and ~1,000 output tokens</strong>, roughly <strong>750 words of input and 750 words of output</strong> (about 1.5–2 pages of text each). That is far heavier than a quick one-line chat question, though smaller than a long multi-document workflow.</p>          
           <p><strong>Visible jump in a single year:</strong> Even across a limited set of models per year, moving from 2024 to 2025 shifts the carbon median from <strong>1.31 gCO<sub>2</sub>e</strong> to <strong>2.84 gCO<sub>2</sub>e</strong> (and the energy median from <strong>4.13 Wh</strong> to <strong>10.12 Wh</strong>), while reaching peaks of <strong>13.95 gCO<sub>2</sub>e</strong> and <strong>23.24 Wh</strong> on DeepSeek V3.2 Exp.</p>
-          <p>Energy and carbon are only two sides of the same medium-length prompt: keeping the exact same models and benchmark setup, <a href="#">the next chart</a> tracks how much <strong>water</strong> each prompt requires, shifting our focus from electricity and emissions to data-center water demand.</p>
+          <p><strong>What those numbers look like in practice:</strong> Putting a single medium-length prompt on the dashed <strong>10 Wh</strong> and <strong>10 gCO<sub>2</sub>e</strong> reference lines makes the scale immediate, several 2025 models sit above <strong>1 hour of a 10 W LED bulb</strong> or roughly <strong>one full smartphone charge</strong>, with <strong>DeepSeek V3.2 Exp</strong> reaching <strong>23.24 Wh</strong> (more than two hours of that LED bulb) and <strong>13.95 gCO<sub>2</sub>e</strong> on just one prompt.</p>
+          <p>Energy and carbon are only two sides of the same medium-length prompt: keeping the exact same models and benchmark setup, <a href="#chart-prompt_water">the next chart</a> tracks how much <strong>water</strong> each prompt requires, shifting our focus from electricity and emissions to data-center water demand.</p>
         </div>
       </div>
     </section>`;
@@ -67,6 +68,71 @@ function deterministicJitter(str, idx) {
     h = Math.imul(h, 16777619);
   }
   return (((h >>> 0) / 4294967295) - 0.5) * 2;
+}
+
+function drawRefBenchmark(parentG, { innerW, y, co2, align }) {
+  parentG.append("line")
+    .attr("class", "fig10-ref-line")
+    .attr("x1", 0)
+    .attr("x2", innerW)
+    .attr("y1", y)
+    .attr("y2", y);
+
+  const label = co2
+    ? "10 gCO₂e · ~1 smartphone charge"
+    : "10 Wh · 10 W LED for 1h";
+
+  const badge = parentG.append("g")
+    .attr("class", "fig10-ref-badge");
+
+  const iconG = badge.append("g")
+    .attr("class", "fig10-ref-icon");
+
+  if (co2) {
+    // Crisp 12x12 smartphone icon
+    iconG.append("rect")
+      .attr("x", 2.5)
+      .attr("y", 0.5)
+      .attr("width", 7)
+      .attr("height", 11)
+      .attr("rx", 1.5);
+    iconG.append("line")
+      .attr("x1", 5)
+      .attr("x2", 7)
+      .attr("y1", 2.2)
+      .attr("y2", 2.2);
+    iconG.append("circle")
+      .attr("cx", 6)
+      .attr("cy", 9.4)
+      .attr("r", 0.65)
+      .attr("class", "fig10-ref-icon-dot");
+  } else {
+    // Crisp 12x12 lightbulb icon
+    iconG.append("path")
+      .attr("d", "M6 1a3.7 3.7 0 0 0-2.3 6.6c.4.4.7.9.8 1.5h3c.1-.6.4-1.1.8-1.5A3.7 3.7 0 0 0 6 1Z");
+    iconG.append("line")
+      .attr("x1", 4.6)
+      .attr("x2", 7.4)
+      .attr("y1", 10.4)
+      .attr("y2", 10.4);
+    iconG.append("line")
+      .attr("x1", 5.1)
+      .attr("x2", 6.9)
+      .attr("y1", 11.6)
+      .attr("y2", 11.6);
+  }
+
+  const txt = badge.append("text")
+    .attr("class", "fig10-ref-lbl")
+    .attr("x", 16)
+    .attr("y", 9.5)
+    .text(label);
+
+  const textW = txt.node().getComputedTextLength ? txt.node().getComputedTextLength() : label.length * 5.6;
+  const totalW = 16 + textW;
+  const xPos = align === "left" ? 6 : Math.max(6, innerW - totalW - 4);
+
+  badge.attr("transform", `translate(${xPos}, ${y - 15})`);
 }
 
 export async function render(sectionRoot) {
@@ -226,6 +292,13 @@ export async function render(sectionRoot) {
       .attr("y1", v => yScale(v))
       .attr("y2", v => yScale(v));
 
+    drawRefBenchmark(gridG, {
+      innerW,
+      y: yScale(10),
+      co2,
+      align: "right"
+    });
+
     gridG.append("line")
       .attr("class", "fig10-base")
       .attr("x1", 0)
@@ -258,16 +331,16 @@ export async function render(sectionRoot) {
         .text(yr);
     });
 
-    // Non-interactive bars (labels are already printed below on x-axis and above bars)
+    // Non-interactive bars (2024 vs 2025 year colors)
     g.selectAll("rect.fig10-bar").data(rows, d => d.model).join("rect")
-      .attr("class", d => (co2 ? "fig10-bar is-mode-co2" : "fig10-bar"))
+      .attr("class", d => `fig10-bar ${d.year === 2024 ? "is-yr-2024" : "is-yr-2025"}`)
       .attr("x", d => xScale(d.model))
       .attr("y", d => yScale(getVal(d)))
       .attr("width", xScale.bandwidth())
       .attr("height", d => Math.max(0, innerH - yScale(getVal(d))));
 
     g.selectAll("text.fig10-bar-val").data(rows, d => d.model).join("text")
-      .attr("class", d => (co2 ? "fig10-bar-val is-mode-co2" : "fig10-bar-val"))
+      .attr("class", d => `fig10-bar-val ${d.year === 2024 ? "is-yr-2024" : "is-yr-2025"}`)
       .attr("x", d => xScale(d.model) + xScale.bandwidth() / 2)
       .attr("y", d => yScale(getVal(d)) - 5)
       .attr("text-anchor", "middle")
@@ -323,6 +396,13 @@ export async function render(sectionRoot) {
       .attr("x2", innerW)
       .attr("y1", v => yScale(v))
       .attr("y2", v => yScale(v));
+
+    drawRefBenchmark(g, {
+      innerW,
+      y: yScale(10),
+      co2,
+      align: "left"
+    });
 
     g.append("g")
       .attr("class", "axis axis-y")

@@ -18,7 +18,7 @@ export const section = `<section class="chart-section" id="scatter-training" ari
               </summary>
               <p class="chart-note">
                 Blue point on GPT-3 links to water footprint data (Li et al., <em>Making AI Less Thirsty</em>, Table 1): GPT-3 training (~1,287 MWh) corresponds to an estimated 5.44 million liters of water on U.S. average (0.71M L on-site cooling evaporation + 4.73M L off-site electricity generation). <br>
-                Compute values from <code>frontier_ai_models.csv</code> (80 models in 2012-2026 with reported FLOP out of 138 total models); estimated CO<sub>2</sub>e values from Stanford AI Index 2026 (Fig. 1.4.3) for 10 matched models. <br>Reference lines in Est. CO₂e show 1× and 1,000× benchmarks: 1 person/yr = 5.51 t, 1 American/yr = 18.08 t, 1 avg. car lifetime = 63 t (1,000× = 5,510 t, 18,080 t, and 63,000 t).
+                Compute values from <code>frontier_ai_models.csv</code> (80 models in 2012-2026 with reported FLOP out of 138 total models); estimated CO<sub>2</sub>e values from Stanford AI Index 2026 (Fig. 1.4.3) for 10 matched models (Green points). <br>Reference lines in Est. CO₂e show 1× and 1,000× benchmarks: 1 person/yr = 5.51 t, 1 American/yr = 18.08 t, 1 avg. car lifetime = 63 t (1,000× = 5,510 t, 18,080 t, and 63,000 t).
               </p>
             </details>
           </figcaption>

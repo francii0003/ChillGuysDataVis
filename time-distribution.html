@@ -35,8 +35,8 @@
     <div class="report-header">
       <div class="container">
         <h1>What is the hidden footprint of training and running AI models, across carbon and water, and why do estimates vary so much?</h1>
-        <p class="subtitle">Time and distribution charts: training, hardware, water and variability</p>
-        <p class="lead">This zoom-in narrative tracks AI&rsquo;s carbon and water footprint from frontier training runs and hardware power down to per-prompt water comparisons and seasonal/geographic shifts, showing why measurement boundaries and trade-offs drive wide differences in estimates.</p>
+        <p class="subtitle">Time and distribution charts: training, carbon, water and variability</p>
+        <p class="lead">This zoom-in narrative tracks AI&rsquo;s carbon and water footprint from frontier training runs down to per-prompt water comparisons and seasonal/geographic shifts, showing why measurement boundaries and trade-offs drive wide differences in estimates.</p>
       </div>
     </div>
 
@@ -48,13 +48,13 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>Data: Epoch AI, Stanford, Google, Making AI Less Thirsty, OSF &amp; COMPASS. See each chart for exact scope and limitations.</p>
+      <p>Data: Epoch AI, Stanford, Jegham et Al., Google, Li et Al., OSF &amp; COMPASS. See each chart for exact scope and limitations.</p>
       <p>Chill Guys, Data Visualization project, University of Genoa. Colours and fonts follow the UniGe visual identity (<a href="https://id.unige.it">id.unige.it</a>).</p>
     </div>
   </footer>
 
   <script type="module">
-    const charts = ["scatter_training", "prompt_energy_carbon", "prompt_water"];
+    const charts = ["scatter_training", "prompt_energy_carbon", "prompt_water", "openai_o3pro"];
     const figures = document.getElementById("time-distribution-figures");
 
     for (const name of charts) {

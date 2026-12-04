@@ -2635,3 +2635,278 @@ a:hover {
     text-align: left;
   }
 }
+/* Figure 13 — Seasonal WUE line chart (US cities) */
+#chart-wue_seasonal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.45rem;
+}
+
+.fig13-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.8rem;
+}
+
+.fig13-controls {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.fig13-btn {
+  appearance: none;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+  font-family: var(--body-font);
+  font-size: 0.74rem;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.fig13-btn:hover {
+  border-color: var(--water-indirect);
+}
+
+.fig13-btn[aria-pressed="true"] {
+  font-weight: 600;
+  background: var(--water-indirect);
+  color: var(--paper);
+  border-color: var(--water-indirect);
+}
+
+.fig13-city-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.fig13-filter-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.fig13-select {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.22rem 0.5rem;
+  font-family: var(--body-font);
+  font-size: 0.74rem;
+  background: var(--paper);
+  color: var(--ink);
+  max-width: 17rem;
+}
+
+.fig13-metric-note {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.fig13-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  font-size: 0.75rem;
+  color: var(--ink);
+}
+
+.fig13-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.fig13-legend-item.is-muted {
+  color: var(--muted);
+}
+
+.fig13-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  flex: 0 0 auto;
+}
+
+.fig13-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.fig13-svg .axis-label {
+  font-size: 0.8rem;
+  fill: var(--muted);
+}
+
+.fig13-line {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fig13-dot {
+  stroke: var(--paper);
+  stroke-width: 1.2;
+  cursor: pointer;
+}
+
+.fig13-line-hit {
+  cursor: pointer;
+}
+
+.fig13-line,
+.fig13-dot,
+.fig13-legend-item.is-fg {
+  transition: opacity 140ms ease, stroke 140ms ease, fill 140ms ease, stroke-width 140ms ease;
+}
+
+.fig13-legend-item.is-fg {
+  cursor: pointer;
+}
+
+.fig13-legend-item.is-fg.is-dimmed {
+  opacity: 0.45;
+}
+
+.fig13-legend-item.is-fg.is-focused {
+  font-weight: 700;
+}
+
+/* Figure 13 variant */
+#chart-wue_seasonal_variant {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0.45rem;
+}
+
+.fig13v-hud {
+  justify-content: space-between;
+  gap: 0.45rem 0.8rem;
+}
+
+.fig13v-legend {
+  justify-content: flex-start;
+}
+
+.fig13v-metric-note {
+  text-align: left;
+}
+
+.fig13v-stage {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding-block: 0.25rem;
+}
+
+.fig13v-svg {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  display: block;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.fig13v-ring {
+  stroke: var(--rule, #cbd5e1);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.fig13v-ring.is-base {
+  stroke: var(--muted, #64748b);
+  stroke-dasharray: none;
+}
+
+.fig13v-spoke {
+  stroke: var(--rule, #e2e8f0);
+  stroke-width: 0.9;
+}
+
+.fig13v-month-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  fill: var(--ink, #1e293b);
+}
+
+.fig13v-ring-label {
+  font-size: 0.68rem;
+  fill: var(--muted, #64748b);
+}
+
+/* Figure 14 */
+#chart-wue_distribution {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.45rem;
+}
+
+.fig14-hover-pill {
+  padding: 0.22rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  font-size: 0.74rem;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+}
+
+.fig14-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.fig14-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.fig14-grid line {
+  stroke: var(--rule, #e2e8f0);
+  stroke-dasharray: 2 3;
+}
+
+.fig14-grid .domain {
+  display: none;
+}
+
+.fig14-axis path,
+.fig14-axis line {
+  stroke: var(--muted, #94a3b8);
+}
+
+.fig14-y-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  fill: var(--muted, #64748b);
+}
+
+.fig14-x-tick {
+  font-size: 0.75rem;
+  font-weight: 600;
+  fill: var(--ink, #1e293b);
+}
+
+.fig14-x-tick.is-compact {
+  font-size: 0.65rem;
+  font-weight: 500;
+}

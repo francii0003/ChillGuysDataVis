@@ -31,7 +31,8 @@ export const section = `<section class="chart-section" id="openai_o3pro" aria-la
         <div class="chart-text">
           <p><strong>Same model, very different footprint:</strong> Using <strong>OpenAI o3-pro</strong> as a single reference point shows how much task length and reasoning depth shape water demand, from <strong>~38 mL</strong> on a short question to <strong>188.99 mL</strong> on a medium prompt and <strong>~416 mL</strong> on a long document analysis.</p>
           <p><strong>Sessions add up fast:</strong> Single-prompt numbers look small in isolation, yet a single 10-prompt coding or study session on a heavy reasoning model accumulates <strong>~1.89 liters</strong> of water, roughly <strong>9.5 glasses</strong> of 200 mL.</p>
-        </div>
+          <p>What we ask is only the first <em>&ldquo;it depends&rdquo;</em>: <a href="#wue_seasonal">the next chart</a> turns to <strong>where and when</strong> that compute runs, looking at how water efficiency shifts across US cities with their seasonal climate and power grid.</p>
+          </div>
       </div>
     </section>`;
 

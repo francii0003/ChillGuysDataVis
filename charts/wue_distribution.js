@@ -12,12 +12,12 @@ const METRICS = [
   {
     key: "direct",
     label: "Direct WUE · Climate",
-    shortNote: "Hourly distribution of onsite cooling WUE (L/kWh): wide spreads where winter temperatures drop to zero cooling vs. tight high boxes in warm/humid hubs."
+    shortNote: "Spread of onsite cooling WUE (L/kWh): wide boxes where cold weather brings frequent 0.0 L/kWh free-cooling values vs. tight high boxes in warm/humid hubs."
   },
   {
     key: "indirect",
     label: "Indirect WUE · Power Grid",
-    shortNote: "Hourly distribution of off-site grid WUE (L/kWh): regional electricity generation shapes both median water intensity and upper-tail dispersion."
+    shortNote: "Spread of off-site grid WUE (L/kWh): regional power generation shapes both central values and dispersion across observations."
   }
 ];
 
@@ -31,13 +31,13 @@ const PALETTE = [
 export const section = `<section class="chart-section" id="wue_distribution" aria-labelledby="wue_distribution-title">
       <div class="container">
         <h2 id="wue_distribution-title">Beyond the average: how wide is WUE spread and how heavy are the extremes?</h2>
-        <p class="chart-lede">A central value or monthly average hides hourly dispersion and tail behavior: boxplots show median, interquartile range (<strong>Q1–Q3</strong>), whisker fences, and extreme values across US cities.</p>
+        <p class="chart-lede">A central value or average hides overall dispersion: boxplots show median, interquartile range (<strong>Q1–Q3</strong>), mean, and <strong>1.5&times;IQR</strong> whisker fences across US cities.</p>
         <figure class="figure">
           <div class="chart-frame" id="chart-wue_distribution">
             <p class="chart-placeholder">Loading chart…</p>
           </div>
           <figcaption class="figure-caption">
-            <p class="figure-title"><strong>Figure 14.</strong> Hourly WUE distribution (<strong>L/kWh</strong>) across US cities.</p>
+            <p class="figure-title"><strong>Figure 14.</strong> WUE distribution and spread (<strong>L/kWh</strong>) across US cities.</p>
             <details class="chart-data-details">
               <summary class="chart-data-summary">
                 <span><strong>Data:</strong> OSF (2019-2023)</span>
@@ -47,34 +47,25 @@ export const section = `<section class="chart-section" id="wue_distribution" ari
                 <span class="notes-toggle">Notes <span class="plus-icon" aria-hidden="true">+</span></span>
               </summary>
               <p class="chart-note">
-                Each box spans the interquartile range from <strong>Q1</strong> (25th percentile) to <strong>Q3</strong> (75th percentile), with a bold line at the <strong>median</strong>, a diamond marker for the <strong>mean</strong>, whiskers extending to the <strong>1.5&times;IQR</strong> fences, and dots for extreme observations beyond the fences. Hover to see the city name; click a city column to inspect full statistics. <br>Summary statistics and outlier arrays were extracted from the hourly <strong>OSF_Water</strong> series via a processing script that computed quartiles, means, fences, and extreme values per city and metric, then merged them into a single table (<code>14_wue_distribution.csv</code>).
+                Each box spans the interquartile range from <strong>Q1</strong> (25th percentile) to <strong>Q3</strong> (75th percentile), with a bold line at the <strong>median</strong>, a diamond marker for the <strong>mean</strong>, and whiskers extending to the <strong>1.5&times;IQR</strong> fences (extreme outlier dots hidden for visual clarity). Hover to see the city name; click a city column to inspect full statistics. <br>Summary statistics were extracted from the <strong>OSF_Water</strong> dataset via a processing script that computed quartiles, means, and fences per city and metric, then merged them into a single table (<code>14_wue_distribution.csv</code>).
               </p>
             </details>
           </figcaption>
         </figure>
         <div class="takeaway">
-          <p class="takeaway-figure">Beyond mean<strong class="takeaway-subfigure">Spread, regimes &amp; extremes across US cities</strong></p>
-          <p class="takeaway-text">A single average hides how hourly WUE behaves across climates and grids: from zero-water <strong>free cooling</strong> hours in cold winters to tightly packed high boxes in warm hubs like <strong>Miami</strong> and broad off-site grid ranges in regions like <strong>Seattle</strong>.</p>
+          <p class="takeaway-figure">Beyond mean<strong class="takeaway-subfigure">Spread &amp; regimes across US cities</strong></p>
+          <p class="takeaway-text">A single average hides how WUE is dispersed across climates and grids: from zero-water <strong>free cooling</strong> in cold conditions to tightly packed high boxes in warm hubs like <strong>Miami</strong> and broad off-site grid ranges in regions like <strong>Seattle</strong>.</p>
         </div>
         <div class="chart-text">
-          <p><strong>What the boxplot shows:</strong> Each box spans the interquartile range (<strong>Q1–Q3</strong>, the central 50% of hourly observations), with the bold line at the <strong>median</strong>, the diamond at the <strong>mean</strong>, whiskers at the <strong>1.5&times;IQR</strong> fences, and dots for values outside those fences. On <strong>Direct WUE</strong>, <strong>0.0 L/kWh</strong> occurs when outdoor air is cool enough for <em>free cooling</em> without evaporative water loss.</p>
-          <p><strong>Reading apparent outliers &amp; next up:</strong> In warm hubs like <strong>Miami</strong>, a narrow box puts the lower fence high (~<strong>1.64 L/kWh</strong>), so mild hours with lower evaporative cooling (~<strong>1.28–1.42 L/kWh</strong>) and rare cold hours at <strong>0.0</strong> appear as dots, though they represent a small share of ~39,600 hours (about <strong>4.5 years</strong> of hourly data).</p> 
-          <p>In <a href="#wue_ridgeline">the next chart</a>, we move from summary boxes and fences to full density curves to show <em>where</em> hours actually cluster and how the two views complement each other.</p>        </div>
+          <p><strong>What the boxplot shows:</strong> Each box spans the interquartile range (<strong>Q1–Q3</strong>, the central 50% of observations), with the bold line at the <strong>median</strong>, the diamond at the <strong>mean</strong>, and whiskers at the <strong>1.5&times;IQR</strong> fences. Note that this chart shows overall dispersion across the series rather than variations by specific hour of the day, though weather, seasonal, or time-of-day shifts can contribute to that spread.</p>
+          <p><strong>Why Fargo's box is so wide on Direct WUE:</strong> The dataset contains many <strong>0.0 L/kWh</strong> values. When outdoor temperatures are low enough for <em>free cooling</em> (cold weather/winter conditions), direct evaporative cooling is not needed and WUE drops to <strong>0.0</strong>, while warmer periods push values higher. That mix of zeros and active cooling stretches the box and pulls the mean below the median across ~39,600 observations (about <strong>4.5 years</strong> of data).</p>
+          <p><strong>Where this leads next:</strong> If outdoor temperature drives so much of that spread, and keeps <strong>Miami</strong> steadily high, what happens in a city that stays cool like <strong>Seattle</strong>? In <a href="#temp_ridgeline">Figure 15</a> we map out the temperature distributions (<strong>°C</strong>) behind these four regimes, including a surprise with <strong>Seattle</strong> that temperature alone doesn't explain.</p>
+        </div>
       </div>
     </section>`;
 
 function hasNum(v) {
   return typeof v === "number" && Number.isFinite(v);
-}
-
-function parseOutliers(rawJson) {
-  if (!rawJson) return [];
-  try {
-    const arr = JSON.parse(rawJson);
-    return Array.isArray(arr) ? arr.map(Number).filter(hasNum) : [];
-  } catch {
-    return [];
-  }
 }
 
 export async function render(sectionRoot) {
@@ -103,8 +94,7 @@ export async function render(sectionRoot) {
       mean: hasNum(d.mean) ? Number(d.mean) : Number(d.median),
       iqr: hasNum(d.iqr) ? Number(d.iqr) : Math.max(0, Number(d.q3) - Number(d.q1)),
       lowerFence: hasNum(d.lower_fence) ? Number(d.lower_fence) : Number(d.min ?? d.q1),
-      upperFence: hasNum(d.upper_fence) ? Number(d.upper_fence) : Number(d.max ?? d.q3),
-      outliers: parseOutliers(d.outliers_json)
+      upperFence: hasNum(d.upper_fence) ? Number(d.upper_fence) : Number(d.max ?? d.q3)
     }));
 
   const allCities = Array.from(new Set(rows.map(r => r.city))).sort((a, b) => a.localeCompare(b));
@@ -272,7 +262,7 @@ export async function render(sectionRoot) {
       .attr("transform", `translate(${margin.left},${margin.top})`);
 
     const maxDomainVal = d3.max(
-      orderedData.flatMap(d => [d.upperFence, d.q3, d.max, ...(d.outliers || [])])
+      orderedData.flatMap(d => [d.upperFence, d.q3, d.max])
     ) || 2;
 
     const yScale = d3.scaleLinear()
@@ -415,20 +405,6 @@ export async function render(sectionRoot) {
           .attr("stroke-width", 1.5);
       }
 
-      // Outlier dots
-      if (!isBg && Array.isArray(d.outliers) && d.outliers.length) {
-        const sampleOutliers = d.outliers.slice(0, 24);
-        grp.selectAll("circle.fig14-outlier")
-          .data(sampleOutliers)
-          .join("circle")
-          .attr("class", "fig14-outlier")
-          .attr("cx", 0)
-          .attr("cy", v => yScale(v))
-          .attr("r", boxW >= 16 ? 2.4 : 1.8)
-          .attr("fill", col)
-          .attr("fill-opacity", 0.65);
-      }
-
       // Hover shows only city name; click opens Figure 9 style callout
       grp.append("rect")
         .attr("class", "fig14-hit")
@@ -516,10 +492,6 @@ export async function render(sectionRoot) {
           .attr("stroke", col)
           .attr("stroke-width", focused ? 3.2 : (isBgDefault ? 1.2 : 2.6))
           .attr("opacity", dimmed ? 0.45 : (isBgDefault ? 0.7 : 1));
-
-        grp.selectAll("circle.fig14-outlier")
-          .attr("fill", col)
-          .attr("opacity", dimmed ? 0.3 : 0.8);
       });
 
       legendItems

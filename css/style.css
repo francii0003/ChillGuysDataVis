@@ -2910,3 +2910,120 @@ a:hover {
   font-size: 0.65rem;
   font-weight: 500;
 }
+
+/*  Figure 15 */
+
+#chart-temp_ridgeline.chart-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0.45rem;
+}
+
+.fig15-hover-pill {
+  padding: 0.22rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  font-size: 0.74rem;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+}
+
+.fig15-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.fig15-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.fig15-grid line {
+  stroke: var(--rule, #e2e8f0);
+  stroke-dasharray: 2 3;
+}
+
+.fig15-axis path,
+.fig15-axis line {
+  stroke: var(--muted, #94a3b8);
+}
+
+.fig15-x-axis text,
+.fig15-x-label {
+  font-size: 0.75rem;
+  fill: var(--muted, #64748b);
+}
+
+.fig15-x-label {
+  font-weight: 600;
+}
+
+.fig15-baseline {
+  stroke: var(--rule, #cbd5e1);
+  stroke-width: 1;
+}
+
+.fig15-city-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  fill: var(--ink, #1e293b);
+  transition: fill 140ms ease, opacity 140ms ease;
+}
+
+.fig15-city-label.is-focused {
+  font-weight: 700;
+}
+
+.fig15-city-label.is-dimmed {
+  fill: var(--muted, #94a3b8);
+  opacity: 0.6;
+}
+
+.fig15-area {
+  fill: none;
+  pointer-events: none;
+  transition: fill-opacity 140ms ease, fill 140ms ease;
+}
+
+.fig15-curve {
+  fill: none;
+  pointer-events: none;
+  transition: stroke-width 140ms ease, opacity 140ms ease, stroke 140ms ease;
+}
+
+.fig15-side-note {
+  font-size: 0.72rem;
+  font-weight: 500;
+  fill: var(--muted, #475569);
+  pointer-events: none;
+  transition: fill 140ms ease, opacity 140ms ease;
+}
+
+.fig15-side-note.is-focused {
+  font-weight: 700;
+  fill: var(--ink, #1e293b);
+}
+
+.fig15-side-note.is-dimmed {
+  opacity: 0.55;
+}
+
+.fig15-hit {
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .fig15-city-label {
+    font-size: 0.72rem;
+  }
+
+  .fig15-side-note {
+    font-size: 0.64rem;
+  }
+}

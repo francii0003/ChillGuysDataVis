@@ -3027,3 +3027,299 @@ a:hover {
     font-size: 0.64rem;
   }
 }
+/* Map 1 — Virginia Data Centers */
+
+#chart-M1_virginia.chart-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0.75rem;
+}
+
+.m1-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.m1-view-switch {
+  display: inline-flex;
+  padding: 0.2rem;
+  border-radius: 9px;
+  background: #f1f5f9;
+  border: 1px solid var(--rule, #cbd5e1);
+  gap: 0.2rem;
+}
+
+.m1-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.38rem 0.8rem;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted, #475569);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.m1-mode-btn:hover {
+  color: var(--ink, #0f172a);
+}
+
+.m1-mode-btn.is-active {
+  background: #ffffff;
+  color: var(--ink, #0f172a);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+}
+
+.m1-btn-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #be123c;
+}
+
+.m1-btn-fill-icon {
+  width: 12px;
+  height: 9px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #0284c7 0% 38%, #d97706 38% 51%, #be123c 51% 97%, #64748b 97% 100%);
+}
+
+.m1-context-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.m1-pill-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.m1-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule, #cbd5e1);
+  background: #ffffff;
+  color: var(--muted, #475569);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 130ms ease, background 130ms ease, color 130ms ease;
+}
+
+.m1-filter-pill:hover {
+  border-color: #94a3b8;
+  color: var(--ink, #0f172a);
+}
+
+.m1-filter-pill.is-active {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.m1-swatch {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.m1-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.m1-kpi-card {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--rule, #e2e8f0);
+  background: #f8fafc;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.m1-kpi-card:hover {
+  background: #ffffff;
+  border-color: #94a3b8;
+}
+
+.m1-kpi-card.is-active {
+  background: #ffffff;
+  border-color: #0f172a;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.m1-kpi-top {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--muted, #475569);
+}
+
+.m1-kpi-val {
+  margin-top: 0.18rem;
+  font-size: 1.02rem;
+  color: var(--ink, #0f172a);
+}
+
+.m1-kpi-val span {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted, #64748b);
+}
+
+.m1-kpi-sub {
+  margin-top: 0.1rem;
+  font-size: 0.72rem;
+  color: var(--muted, #64748b);
+}
+
+.m1-stage {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--rule, #e2e8f0);
+  background: #fcfcfd;
+  overflow: hidden;
+}
+
+.m1-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.m1-counties path {
+  fill: #eef2f6;
+  stroke: #cbd5e1;
+  stroke-width: 0.65px;
+  transition: fill 140ms ease;
+}
+
+.m1-counties path:hover {
+  fill: #e2e8f0;
+}
+
+.m1-state-outline {
+  fill: none;
+  stroke: #475569;
+  stroke-width: 1.4px;
+  pointer-events: none;
+}
+
+.m1-hub-labels text {
+  font-size: 0.68rem;
+  font-weight: 600;
+  fill: #334155;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 3px;
+  pointer-events: none;
+}
+
+.m1-point {
+  fill-opacity: 0.72;
+  stroke: #ffffff;
+  stroke-width: 0.75px;
+  cursor: pointer;
+  transition: fill-opacity 120ms ease;
+}
+
+.m1-point:hover,
+.m1-point.is-hovered {
+  fill-opacity: 0.98;
+  stroke: #0f172a;
+  stroke-width: 1.4px;
+}
+
+.m1-size-legend text,
+.m1-zoom-hint {
+  font-size: 0.7rem;
+  fill: var(--muted, #64748b);
+}
+
+.m1-legend-title {
+  font-weight: 600;
+  fill: var(--ink, #334155) !important;
+}
+
+/* Proportional Virginia silhouette fill view */
+.m1-va-base {
+  fill: #e2e8f0;
+}
+
+.m1-fill-band {
+  fill-opacity: 0.88;
+  cursor: pointer;
+  transition: fill-opacity 140ms ease;
+}
+
+.m1-fill-counties path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 0.55px;
+  pointer-events: none;
+}
+
+.m1-band-divider {
+  stroke: #ffffff;
+  stroke-width: 2px;
+  pointer-events: none;
+}
+
+.m1-va-border-top {
+  fill: none;
+  stroke: #1e293b;
+  stroke-width: 1.75px;
+  pointer-events: none;
+}
+
+.m1-band-pct {
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.m1-band-pct-small {
+  font-size: 0.7rem;
+}
+
+.m1-hover-pill {
+  padding: 0.28rem 0.6rem;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.94);
+  color: #f8fafc;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+}
+
+@media (max-width: 780px) {
+  .m1-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

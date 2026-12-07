@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Spatial visualizations examining infrastructure, energy, and water footprints across regions and countries.">
+  <title>Spatial Data | The Hidden Cost of Artificial Intelligence | Chill Guys</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Roboto+Slab:wght@400;600;700&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to the content</a>
+
+  <header class="site-header">
+    <div class="container site-bar">
+      <a class="site-name" href="index.html">The Hidden Cost of Artificial Intelligence | Chill Guys</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Introduction</a></li>
+          <li><a href="comparison.html">Comparison</a></li>
+          <li><a href="time-distribution.html">Time &amp; Distribution</a></li>
+          <li><a href="spatial.html" aria-current="page">Spatial Data</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="report-header">
+      <div class="container">
+        <h1>Where do AI's energy, water and infrastructure footprints land on the map?</h1>
+        <p class="subtitle">Spatial charts: geography, climate, power grids and local water pressure</p>
+        <p class="lead">These maps revisit earlier findings through a geographic lens, showing how location shapes cooling water, grid water intensity, and operational footprints across US states and countries.</p>
+      </div>
+    </div>
+
+    <div id="spatial-figures">
+      <noscript>Enable JavaScript to view the spatial charts.</noscript>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Data: ... See each chart for the exact dataset, year and limitations.</p>
+      <p>Chill Guys, Data Visualization project, University of Genoa. Colours and fonts follow the UniGe visual identity (<a href="https://id.unige.it">id.unige.it</a>).</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    const charts = ["M1_virginia"];
+    const figures = document.getElementById("spatial-figures");
+
+    for (const name of charts) {
+      const slot = document.createElement("div");
+      figures.append(slot);
+      import(`./charts/${name}.js`)
+        .then(async chart => {
+          slot.innerHTML = chart.section;
+          if (chart.render) await chart.render(slot);
+          if (location.hash === "#" + name) slot.scrollIntoView();
+        })
+        .catch(error => {
+          const frame = slot.querySelector(".chart-frame") || slot;
+          const message = document.createElement("p");
+          message.className = "chart-placeholder";
+          message.textContent = "This figure could not be loaded.";
+          frame.prepend(message);
+          console.error(name, error);
+        });
+    }
+  </script>
+</body>
+</html>

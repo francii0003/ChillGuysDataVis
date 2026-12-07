@@ -1,13 +1,8 @@
+import { cityLabel, createCityControls, FEATURED_CITIES } from "./wue_city_comparison.js";
+
 const CSV_PATH = "data/14_wue_distribution.csv";
 
 // 4 representative US climate/grid profiles from the narrative
-const FEATURED_CITIES = [
-  "Miami",
-  "Seattle",
-  "Fargo",
-  "New-York-City"
-];
-
 const METRICS = [
   {
     key: "direct",
@@ -19,13 +14,6 @@ const METRICS = [
     label: "Indirect WUE · Power Grid",
     shortNote: "Spread of off-site grid WUE (L/kWh): regional power generation shapes both central values and dispersion across observations."
   }
-];
-
-const PALETTE = [
-  "#d97706", // Miami
-  "#0284c7", // Seattle
-  "#0d9488", // Fargo
-  "#be123c"  // New-York-City
 ];
 
 export const section = `<section class="chart-section" id="wue_distribution" aria-labelledby="wue_distribution-title">
@@ -102,16 +90,21 @@ export async function render(sectionRoot) {
   const activeFeatured = featured.length ? featured : allCities.slice(0, 4);
 
   let activeMetric = METRICS[0].key;
-  let selectedCity = "__featured__";
   let pinnedCity = null;
 
   frame.innerHTML = "";
   const root = d3.select(frame);
 
-  // Exact same HUD structure & order as Figure 13
   const hud = root.append("div").attr("class", "fig13-hud");
 
-  const metricGroup = hud.append("div")
+  const cityControls = createCityControls(hud, {
+    allCities,
+    featuredCities: activeFeatured,
+    id: "fig14-city-select",
+    onChange: updateChart
+  });
+
+  const metricGroup = root.append("div")
     .attr("class", "fig13-controls")
     .attr("role", "group")
     .attr("aria-label", "WUE metric selector");
@@ -124,29 +117,9 @@ export async function render(sectionRoot) {
       .text(m.label)
   );
 
-  const cityFilterWrap = hud.append("div").attr("class", "fig13-city-filter");
-  cityFilterWrap.append("label")
-    .attr("for", "fig14-city-select")
-    .attr("class", "fig13-filter-label")
-    .text("Cities:");
-
-  const citySelect = cityFilterWrap.append("select")
-    .attr("id", "fig14-city-select")
-    .attr("class", "fig13-select");
-
-  citySelect.append("option")
-    .attr("value", "__featured__")
-    .text(`4 climate profiles (${activeFeatured.join(", ")})`);
-
-  allCities.forEach(c => {
-    citySelect.append("option")
-      .attr("value", c)
-      .text(`${c} vs. all other cities`);
-  });
-
   const subtitleNote = root.append("div").attr("class", "fig13-metric-note");
   const legendEl = root.append("div").attr("class", "fig13-legend");
-  const stage = root.append("div").attr("class", "fig14-stage");
+  const stage = root.append("div").attr("class", "fig14-stage wue-chart-stage");
 
   // Hover pill (city name only) + Click callout (Figure 9 style)
   const hoverBubble = root.append("div")
@@ -216,39 +189,22 @@ export async function render(sectionRoot) {
     metricButtons.forEach(b => b.attr("aria-pressed", b.attr("data-metric") === activeMetric));
     subtitleNote.text(metricObj.shortNote);
 
+    closeCallout();
+    hideHoverBubble();
+
     const metricRows = rows.filter(r => r.metric === activeMetric);
     const byCity = new Map(metricRows.map(r => [r.city, r]));
 
-    const isSingleFocus = selectedCity !== "__featured__";
-    const fgList = (isSingleFocus ? [selectedCity] : activeFeatured)
-      .map(c => byCity.get(c))
-      .filter(Boolean);
-
-    const bgList = isSingleFocus
-      ? metricRows.filter(r => r.city !== selectedCity)
-      : [];
-
-    // Alphabetical order across all visible cities
-    const orderedData = (isSingleFocus ? [...bgList, ...fgList] : [...fgList])
+    const { cities, style } = cityControls.selection();
+    const orderedData = cities
+      .map(city => byCity.get(city))
+      .filter(Boolean)
       .sort((a, b) => a.city.localeCompare(b.city));
-
-    if (pinnedCity && !orderedData.some(d => d.city === pinnedCity)) {
-      closeCallout();
-    }
-
-    const colorScale = d3.scaleOrdinal()
-      .domain(activeFeatured)
-      .range(PALETTE);
-
-    const getCityColor = (cityName) => {
-      if (activeFeatured.includes(cityName)) return colorScale(cityName);
-      return isSingleFocus && cityName === selectedCity ? "#0284c7" : "#64748b";
-    };
 
     stage.html("");
     const margin = { top: 20, right: 24, bottom: 56, left: 54 };
     const totalW = Math.max(680, Math.min(920, frame.clientWidth || 780));
-    const totalH = isSingleFocus ? 420 : 370;
+    const totalH = 370;
     const innerW = totalW - margin.left - margin.right;
     const innerH = totalH - margin.top - margin.bottom;
 
@@ -261,8 +217,11 @@ export async function render(sectionRoot) {
     const g = svg.append("g")
       .attr("transform", `translate(${margin.left},${margin.top})`);
 
+    const scaleRows = orderedData.length
+      ? orderedData
+      : activeFeatured.map(city => byCity.get(city)).filter(Boolean);
     const maxDomainVal = d3.max(
-      orderedData.flatMap(d => [d.upperFence, d.q3, d.max])
+      scaleRows.flatMap(d => [d.upperFence, d.q3, d.max])
     ) || 2;
 
     const yScale = d3.scaleLinear()
@@ -273,7 +232,7 @@ export async function render(sectionRoot) {
     const xScale = d3.scaleBand()
       .domain(orderedData.map(d => d.city))
       .range([0, innerW])
-      .paddingInner(isSingleFocus ? 0.28 : 0.36)
+      .paddingInner(0.36)
       .paddingOuter(0.2);
 
     // Horizontal gridlines + Y axis
@@ -303,36 +262,29 @@ export async function render(sectionRoot) {
     const xAxisG = g.append("g")
       .attr("class", "fig14-axis fig14-x-axis")
       .attr("transform", `translate(0,${innerH})`)
-      .call(d3.axisBottom(xScale));
+      .call(d3.axisBottom(xScale).tickFormat(cityLabel));
 
-    if (isSingleFocus) {
-      xAxisG.selectAll("text")
-        .attr("class", "fig14-x-tick is-compact")
-        .style("text-anchor", "end")
-        .attr("dx", "-0.45em")
-        .attr("dy", "0.2em")
-        .attr("transform", "rotate(-38)");
-    } else {
-      xAxisG.selectAll("text").attr("class", "fig14-x-tick");
-    }
+    xAxisG.selectAll("text").attr("class", "fig14-x-tick").attr("y", 26);
+    xAxisG.selectAll(".tick").append("path")
+      .attr("class", "wue-axis-symbol")
+      .attr("aria-hidden", "true")
+      .attr("transform", "translate(0,12)")
+      .attr("d", city => style(city).symbol)
+      .attr("fill", city => style(city).color);
 
     const bw = xScale.bandwidth();
-    const boxW = Math.min(isSingleFocus ? 22 : 54, Math.max(8, bw * 0.78));
+    const boxW = Math.min(54, Math.max(8, bw * 0.78));
 
     const boxGroups = g.selectAll("g.fig14-box-group")
       .data(orderedData, d => d.city)
       .join("g")
-      .attr("class", d => {
-        const isBg = isSingleFocus && d.city !== selectedCity;
-        return `fig14-box-group${isBg ? " is-bg" : " is-fg"}`;
-      })
+      .attr("class", "fig14-box-group")
       .attr("data-city", d => d.city)
       .attr("transform", d => `translate(${xScale(d.city) + bw / 2},0)`);
 
     boxGroups.each(function (d) {
       const grp = d3.select(this);
-      const isBg = isSingleFocus && d.city !== selectedCity;
-      const col = isBg ? "#cbd5e1" : getCityColor(d.city);
+      const col = style(d.city).color;
       const halfBox = boxW / 2;
       const capW = Math.min(halfBox * 0.75, 14);
 
@@ -350,9 +302,8 @@ export async function render(sectionRoot) {
         .attr("x2", 0)
         .attr("y1", yLow)
         .attr("y2", yHigh)
-        .attr("stroke", isBg ? "#cbd5e1" : "#475569")
-        .attr("stroke-width", isBg ? 1 : 1.35)
-        .attr("opacity", isBg ? 0.55 : 1);
+        .attr("stroke", "#475569")
+        .attr("stroke-width", 1.35);
 
       // Lower & upper whisker caps
       [yLow, yHigh].forEach(yCap => {
@@ -362,9 +313,8 @@ export async function render(sectionRoot) {
           .attr("x2", capW)
           .attr("y1", yCap)
           .attr("y2", yCap)
-          .attr("stroke", isBg ? "#cbd5e1" : "#475569")
-          .attr("stroke-width", isBg ? 1 : 1.35)
-          .attr("opacity", isBg ? 0.55 : 1);
+          .attr("stroke", "#475569")
+          .attr("stroke-width", 1.35);
       });
 
       // IQR box (Q1 to Q3)
@@ -378,10 +328,9 @@ export async function render(sectionRoot) {
         .attr("y", boxTop)
         .attr("height", boxHeight)
         .attr("fill", col)
-        .attr("fill-opacity", isBg ? 0.25 : 0.22)
+        .attr("fill-opacity", 0.22)
         .attr("stroke", col)
-        .attr("stroke-width", isBg ? 1 : 1.8)
-        .attr("opacity", isBg ? 0.65 : 1);
+        .attr("stroke-width", 1.8);
 
       // Median line
       grp.append("line")
@@ -391,11 +340,10 @@ export async function render(sectionRoot) {
         .attr("y1", yMed)
         .attr("y2", yMed)
         .attr("stroke", col)
-        .attr("stroke-width", isBg ? 1.2 : 2.6)
-        .attr("opacity", isBg ? 0.7 : 1);
+        .attr("stroke-width", 2.6);
 
       // Mean diamond marker on foreground items
-      if (!isBg && boxW >= 14) {
+      if (boxW >= 14) {
         const rDiamond = Math.min(4.2, boxW * 0.14);
         grp.append("polygon")
           .attr("class", "fig14-mean")
@@ -442,76 +390,39 @@ export async function render(sectionRoot) {
 
     // Legend (alphabetical, same layout as Figure 13)
     legendEl.html("");
-    const legendCities = isSingleFocus
-      ? fgList.sort((a, b) => a.city.localeCompare(b.city))
-      : orderedData;
-
     const legendItems = legendEl.selectAll("span.fig13-legend-item.is-fg")
-      .data(legendCities, d => d.city)
+      .data(orderedData, d => d.city)
       .join("span")
       .attr("class", "fig13-legend-item is-fg")
       .attr("data-city", d => d.city)
       .on("pointerenter", (_, d) => setHoverCity(d.city))
       .on("pointerleave", () => setHoverCity(null));
 
-    legendItems.append("span")
-      .attr("class", "fig13-swatch")
-      .style("background-color", d => getCityColor(d.city));
-
-    legendItems.append("span").text(d => d.city);
-
-    if (isSingleFocus && bgList.length) {
-      const bgItem = legendEl.append("span").attr("class", "fig13-legend-item is-muted");
-      bgItem.append("span")
-        .attr("class", "fig13-swatch")
-        .style("background-color", "#cbd5e1");
-      bgItem.append("span").text(`All other ${bgList.length} US cities`);
-    }
+    cityControls.decorateLegend(legendItems, d => d.city);
+    cityControls.showEmptyState(stage);
 
     function setHoverCity(hoveredName) {
-      const hasHover = Boolean(hoveredName);
-
-      boxGroups.each(function (d) {
-        const grp = d3.select(this);
-        const isBgDefault = isSingleFocus && d.city !== selectedCity;
-        const focused = hasHover && d.city === hoveredName;
-        const dimmed = hasHover && d.city !== hoveredName;
-
-        if (focused) grp.raise();
-
-        const col = dimmed
-          ? "#cbd5e1"
-          : (isBgDefault && !focused ? "#cbd5e1" : getCityColor(d.city));
-
-        grp.select("rect.fig14-box")
-          .attr("fill", col)
-          .attr("stroke", col)
-          .attr("opacity", dimmed ? 0.35 : (isBgDefault ? 0.65 : 1));
-
-        grp.select("line.fig14-median")
-          .attr("stroke", col)
-          .attr("stroke-width", focused ? 3.2 : (isBgDefault ? 1.2 : 2.6))
-          .attr("opacity", dimmed ? 0.45 : (isBgDefault ? 0.7 : 1));
-      });
-
+      const active = Boolean(hoveredName);
+      boxGroups
+        .classed("is-dimmed", d => active && d.city !== hoveredName)
+        .classed("is-focused", d => d.city === hoveredName);
+      xAxisG.selectAll(".tick").classed("is-dimmed", city => active && city !== hoveredName);
+      boxGroups.filter(d => d.city === hoveredName).raise();
+      boxGroups.select(".fig14-box")
+        .attr("stroke-width", d => d.city === hoveredName ? 2.6 : 1.8);
+      boxGroups.select(".fig14-median")
+        .attr("stroke-width", d => d.city === hoveredName ? 3.2 : 2.6);
       legendItems
-        .classed("is-dimmed", d => hasHover && d.city !== hoveredName)
-        .classed("is-focused", d => hasHover && d.city === hoveredName);
+        .classed("is-focused", d => d.city === hoveredName)
+        .classed("is-dimmed", d => active && d.city !== hoveredName);
     }
   }
 
   metricButtons.forEach(btn => {
     btn.on("click", () => {
       activeMetric = btn.attr("data-metric");
-      closeCallout();
       updateChart();
     });
-  });
-
-  citySelect.on("change", function () {
-    selectedCity = this.value;
-    closeCallout();
-    updateChart();
   });
 
   updateChart();

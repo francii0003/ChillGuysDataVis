@@ -1,20 +1,11 @@
+import { createCityControls, FEATURED_CITIES } from "./wue_city_comparison.js";
+import { createWueSeriesDetails } from "./wue_series_details.js";
+
 const CSV_PATH = "data/13_wue_seasonal.csv";
 
 const MONTHS = [
   "Jan", "Feb", "Mar", "Apr", "May", "Jun",
   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
-];
-
-// 4 representative climate/grid profiles:
-// - Miami: consistently warm/humid year-round (high direct cooling WUE even in winter)
-// - Seattle: mild marine climate on direct WUE, but very high indirect WUE on a hydro-heavy grid
-// - Fargo: extreme seasonal swing (near-zero direct WUE in freezing winter, high in summer)
-// - New-York-City: urban East Coast profile with elevated indirect grid WUE
-const FEATURED_CITIES = [
-  "Miami",
-  "Seattle",
-  "Fargo",
-  "New-York-City"
 ];
 
 const METRICS = [
@@ -28,13 +19,6 @@ const METRICS = [
     label: "Indirect WUE · Power Grid",
     shortNote: "Offsite water intensity driven by the regional electricity generation mix."
   }
-];
-
-const PALETTE = [
-  "#d97706", // Miami — warm/humid year-round
-  "#0284c7", // Seattle — mild climate, hydro-heavy grid
-  "#0d9488", // Fargo — freezing winter to hot summer swing
-  "#be123c"  // New-York-City — high indirect grid WUE
 ];
 
 export const section = `<section class="chart-section" id="wue_seasonal" aria-labelledby="wue_seasonal-title">
@@ -56,7 +40,7 @@ export const section = `<section class="chart-section" id="wue_seasonal" aria-la
                 <span class="notes-toggle">Notes <span class="plus-icon" aria-hidden="true">+</span></span>
               </summary>
               <p class="chart-note">
-                Higher <strong>WUE (L/kWh)</strong> means more liters of water consumed per kilowatt-hour. <br>The 4 default cities represent distinct seasonal and grid regimes (<strong>Miami</strong>: warm/humid year-round; <strong>Seattle</strong>: mild marine climate but high indirect grid WUE; <strong>Fargo</strong>: harsh winter-to-summer swing; <strong>New York City</strong>: elevated indirect grid WUE). <br>Data were aggregated from the full <strong>OSF_Water</strong> dataset via a processing script covering hourly records from <strong>January 2019 to December 2023</strong> (5 years across 58 US cities). <br>Hover any line or legend item to isolate it, or select any city in the dropdown to compare it against all other US cities.
+                Higher <strong>WUE (L/kWh)</strong> means more liters of water consumed per kilowatt-hour. <br>The 4 default cities represent distinct seasonal and grid regimes (<strong>Miami</strong>: warm/humid year-round; <strong>Seattle</strong>: mild marine climate but high indirect grid WUE; <strong>Fargo</strong>: harsh winter-to-summer swing; <strong>New York City</strong>: elevated indirect grid WUE). <br>Data were aggregated from the full <strong>OSF_Water</strong> dataset via a processing script covering hourly records from <strong>January 2019 to December 2023</strong> (5 years across 58 US cities). <br>Hover a line or legend item to highlight its city. Click a line for the nearest month’s WUE. Use <strong>Compare cities</strong> to add up to four cities across the WUE charts.
               </p>
             </details>
           </figcaption>
@@ -98,14 +82,20 @@ export async function render(sectionRoot) {
   const activeFeatured = featured.length ? featured : allCities.slice(0, 4);
 
   let activeMetric = METRICS[0].key;
-  let selectedCity = "__featured__";
 
   frame.innerHTML = "";
   const root = d3.select(frame);
 
   const hud = root.append("div").attr("class", "fig13-hud");
 
-  const metricGroup = hud.append("div")
+  const cityControls = createCityControls(hud, {
+    allCities,
+    featuredCities: activeFeatured,
+    id: "fig13-city-select",
+    onChange: updateChart
+  });
+
+  const metricGroup = root.append("div")
     .attr("class", "fig13-controls")
     .attr("role", "group")
     .attr("aria-label", "WUE component selector");
@@ -118,32 +108,10 @@ export async function render(sectionRoot) {
       .text(m.label)
   );
 
-  const cityFilterWrap = hud.append("div").attr("class", "fig13-city-filter");
-  cityFilterWrap.append("label")
-    .attr("for", "fig13-city-select")
-    .attr("class", "fig13-filter-label")
-    .text("Cities:");
-
-  const citySelect = cityFilterWrap.append("select")
-    .attr("id", "fig13-city-select")
-    .attr("class", "fig13-select");
-
-  citySelect.append("option")
-    .attr("value", "__featured__")
-    .text(`4 climate profiles (${activeFeatured.join(", ")})`);
-
-  allCities.forEach(c => {
-    citySelect.append("option")
-      .attr("value", c)
-      .text(`${c} vs. all other cities`);
-  });
-
   const subtitleNote = root.append("div").attr("class", "fig13-metric-note");
   const legendEl = root.append("div").attr("class", "fig13-legend");
-  const stage = root.append("div").attr("class", "fig13-stage");
-  const tooltip = root.append("div")
-    .attr("class", "chart-tooltip fig09-hover-bubble")
-    .style("opacity", 0);
+  const stage = root.append("div").attr("class", "fig13-stage wue-chart-stage");
+  const details = createWueSeriesDetails(root, "wue_seasonal");
 
   function buildSeriesForCities(cityList) {
     return cityList.map(name => {
@@ -167,16 +135,9 @@ export async function render(sectionRoot) {
     metricButtons.forEach(b => b.attr("aria-pressed", b.attr("data-metric") === activeMetric));
     subtitleNote.text(metricObj.shortNote);
 
-    const isSingleFocus = selectedCity !== "__featured__";
-    const foregroundCities = isSingleFocus ? [selectedCity] : activeFeatured;
-    const backgroundCities = isSingleFocus ? allCities.filter(c => c !== selectedCity) : [];
-
-    const fgSeries = buildSeriesForCities(foregroundCities);
-    const bgSeries = buildSeriesForCities(backgroundCities);
-
-    const colorScale = d3.scaleOrdinal()
-      .domain(isSingleFocus ? [selectedCity] : activeFeatured)
-      .range(PALETTE);
+    const { cities, style } = cityControls.selection();
+    const series = buildSeriesForCities(cities);
+    details.reset();
 
     // Build stage first so hover handlers can target both SVG groups and legend items
     stage.html("");
@@ -186,8 +147,8 @@ export async function render(sectionRoot) {
     const innerW = width - margin.left - margin.right;
     const innerH = height - margin.top - margin.bottom;
 
-    const visibleSeries = [...bgSeries, ...fgSeries];
-    const allVals = visibleSeries.flatMap(s => s.points.map(p => p.value));
+    const scaleSeries = series.length ? series : buildSeriesForCities(activeFeatured);
+    const allVals = scaleSeries.flatMap(s => s.points.map(p => p.value));
     const yMax = allVals.length ? d3.max(allVals) * 1.1 : 1;
 
     const xScale = d3.scalePoint()
@@ -203,7 +164,7 @@ export async function render(sectionRoot) {
     const svg = stage.append("svg")
       .attr("class", "fig13-svg")
       .attr("viewBox", `0 0 ${width} ${height}`)
-      .attr("role", "img")
+      .attr("role", "group")
       .attr("aria-label", `Monthly ${metricObj.label} across US cities`);
 
     const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
@@ -236,38 +197,28 @@ export async function render(sectionRoot) {
       .attr("text-anchor", "middle")
       .text("WUE (L / kWh)");
 
+    const pointPosition = d => [xScale(d.monthLabel), yScale(d.value)];
     const lineGen = d3.line()
       .x(d => xScale(d.monthLabel))
       .y(d => yScale(d.value));
 
-    bgSeries.forEach(s => {
-      g.append("path")
-        .datum(s.points)
-        .attr("class", "fig13-line is-bg")
-        .attr("fill", "none")
-        .attr("stroke", "#cbd5e1")
-        .attr("stroke-width", 1.2)
-        .attr("opacity", 0.55)
-        .attr("d", lineGen);
-    });
-
     const seriesGroups = g.selectAll("g.fig13-series-group")
-      .data(fgSeries, d => d.name)
+      .data(series, d => d.name)
       .join("g")
       .attr("class", "fig13-series-group")
       .attr("data-city", d => d.name);
 
     seriesGroups.each(function (s) {
       const group = d3.select(this);
-      const strokeCol = colorScale(s.name);
+      const cityStyle = style(s.name);
 
       // Visible line
       group.append("path")
         .datum(s.points)
         .attr("class", "fig13-line")
         .attr("fill", "none")
-        .attr("stroke", strokeCol)
-        .attr("stroke-width", isSingleFocus ? 3 : 2.35)
+        .attr("stroke", cityStyle.color)
+        .attr("stroke-width", 2.35)
         .attr("d", lineGen);
 
       // Wide transparent hit-area so hovering anywhere along the line focuses that city
@@ -277,92 +228,48 @@ export async function render(sectionRoot) {
         .attr("fill", "none")
         .attr("stroke", "transparent")
         .attr("stroke-width", 14)
-        .attr("d", lineGen)
-        .on("pointerenter", () => setHoverCity(s.name))
-        .on("pointerleave", () => setHoverCity(null));
+        .attr("d", lineGen);
 
       // Data dots
-      group.selectAll("circle.fig13-dot")
+      group.selectAll("path.fig13-dot")
         .data(s.points)
-        .join("circle")
+        .join("path")
         .attr("class", "fig13-dot")
-        .attr("cx", d => xScale(d.monthLabel))
-        .attr("cy", d => yScale(d.value))
-        .attr("r", isSingleFocus ? 4.4 : 3.6)
-        .attr("fill", strokeCol)
-        .on("pointerenter", (event, d) => {
-          setHoverCity(d.city);
-          const rect = frame.getBoundingClientRect();
-          tooltip
-            .text(`${d.city} · ${d.monthLabel}: ${d.value.toFixed(2)} L/kWh`)
-            .style("left", `${Math.max(8, Math.min(event.clientX - rect.left + 10, rect.width - 230))}px`)
-            .style("top", `${Math.max(8, event.clientY - rect.top - 28)}px`)
-            .style("opacity", 1);
-        })
-        .on("pointermove", (event) => {
-          const rect = frame.getBoundingClientRect();
-          tooltip
-            .style("left", `${Math.max(8, Math.min(event.clientX - rect.left + 10, rect.width - 230))}px`)
-            .style("top", `${Math.max(8, event.clientY - rect.top - 28)}px`);
-        })
-        .on("pointerleave", () => {
-          setHoverCity(null);
-          tooltip.style("opacity", 0);
-        });
+        .attr("d", cityStyle.symbol)
+        .attr("transform", d => `translate(${pointPosition(d).join(",")})`)
+        .attr("fill", cityStyle.color);
+    });
+
+    details.bind(seriesGroups, {
+      highlight: setHoverCity,
+      position: pointPosition,
+      metricLabel: metricObj.label
     });
 
     // Legend
     legendEl.html("");
     const legendItems = legendEl.selectAll("span.fig13-legend-item.is-fg")
-      .data(fgSeries, d => d.name)
+      .data(series, d => d.name)
       .join("span")
       .attr("class", "fig13-legend-item is-fg")
       .attr("data-city", d => d.name)
       .on("pointerenter", (_, d) => setHoverCity(d.name))
       .on("pointerleave", () => setHoverCity(null));
 
-    legendItems.append("span")
-      .attr("class", "fig13-swatch")
-      .style("background-color", d => colorScale(d.name));
-
-    legendItems.append("span").text(d => d.name);
-
-    if (isSingleFocus && bgSeries.length) {
-      const bgItem = legendEl.append("span").attr("class", "fig13-legend-item is-muted");
-      bgItem.append("span")
-        .attr("class", "fig13-swatch")
-        .style("background-color", "#cbd5e1");
-      bgItem.append("span").text(`All other ${bgSeries.length} US cities`);
-    }
+    cityControls.decorateLegend(legendItems, d => d.name);
+    cityControls.showEmptyState(stage);
 
     function setHoverCity(hoveredName) {
-      if (isSingleFocus) return; // Already isolated against grey background
-
-      const hasHover = Boolean(hoveredName);
-
-      seriesGroups
-        .classed("is-dimmed", d => hasHover && d.name !== hoveredName)
-        .classed("is-focused", d => hasHover && d.name === hoveredName);
-
+      const active = Boolean(hoveredName);
+      seriesGroups.classed("is-dimmed", d => active && d.name !== hoveredName);
+      seriesGroups.filter(d => d.name === hoveredName).raise();
       seriesGroups.each(function (d) {
-        const group = d3.select(this);
-        const focused = hasHover && d.name === hoveredName;
-        const dimmed = hasHover && d.name !== hoveredName;
-        if (focused) group.raise();
-
-        group.select("path.fig13-line")
-          .attr("stroke", dimmed ? "#cbd5e1" : colorScale(d.name))
-          .attr("stroke-width", focused ? 3.2 : 2.35)
-          .attr("opacity", dimmed ? 0.55 : 1);
-
-        group.selectAll("circle.fig13-dot")
-          .attr("fill", dimmed ? "#cbd5e1" : colorScale(d.name))
-          .attr("opacity", dimmed ? 0.55 : 1);
+        d3.select(this).select("path.fig13-line")
+          .attr("stroke-width", d.name === hoveredName ? 3.2 : active ? 1.8 : 2.35);
       });
-
       legendItems
-        .classed("is-dimmed", d => hasHover && d.name !== hoveredName)
-        .classed("is-focused", d => hasHover && d.name === hoveredName);
+        .classed("is-focused", d => d.name === hoveredName)
+        .classed("is-dimmed", d => active && d.name !== hoveredName);
     }
   }
 
@@ -371,11 +278,6 @@ export async function render(sectionRoot) {
       activeMetric = btn.attr("data-metric");
       updateChart();
     });
-  });
-
-  citySelect.on("change", function () {
-    selectedCity = this.value;
-    updateChart();
   });
 
   updateChart();

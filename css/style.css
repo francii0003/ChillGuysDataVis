@@ -2705,6 +2705,175 @@ a:hover {
   max-width: 17rem;
 }
 
+.wue-city-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.wue-city-modes .fig13-btn,
+.wue-city-add {
+  min-height: 2rem;
+}
+
+.wue-city-modes .fig13-btn[aria-pressed="true"] {
+  background: var(--green-deep);
+  border-color: var(--green-deep);
+}
+
+.wue-city-search-form[hidden],
+.wue-city-suggestions[hidden] {
+  display: none;
+}
+
+.wue-city-search-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.45rem;
+  width: min(100%, 22rem);
+}
+
+.wue-city-search {
+  position: relative;
+  min-width: 0;
+}
+
+.wue-city-input {
+  width: 100%;
+  min-height: 2rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+.wue-city-input::placeholder {
+  color: var(--muted);
+}
+
+.wue-city-add:not(:disabled) {
+  background: var(--green-deep);
+  border-color: var(--green-deep);
+  color: #fff;
+}
+
+.wue-city-add:disabled {
+  cursor: default;
+  color: var(--muted);
+}
+
+.wue-city-count {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.wue-city-suggestions {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 0.2rem);
+  inset-inline: 0;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow: 0 5px 16px #25282a21;
+}
+
+.wue-city-suggestions ul {
+  margin: 0;
+  padding: 0.2rem;
+  list-style: none;
+}
+
+.wue-city-suggestions li,
+.wue-city-suggestions p {
+  margin: 0;
+  padding: 0.45rem 0.55rem;
+  font-size: 0.85rem;
+}
+
+.wue-city-suggestions li {
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.wue-city-suggestions li:hover,
+.wue-city-suggestions li[aria-selected="true"] {
+  background: var(--tint);
+  color: var(--green-deep);
+}
+
+.wue-city-chip {
+  padding-inline: 0.55rem 0.22rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper);
+}
+
+.wue-city-remove {
+  display: grid;
+  place-items: center;
+  min-width: 1.65rem;
+  min-height: 1.65rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.wue-city-remove:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.wue-chart-stage {
+  position: relative;
+}
+
+.wue-compare-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding-inline: 2rem;
+  color: var(--muted);
+  font-size: 0.84rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.wue-compare-empty span {
+  padding: 0.45rem 0.65rem;
+  border-radius: 5px;
+  background: var(--paper);
+}
+
+@media (max-width: 38rem) {
+  .wue-city-modes .fig13-btn,
+  .wue-city-input,
+  .wue-city-add {
+    min-height: 2.5rem;
+  }
+
+  .wue-city-input {
+    font-size: 1rem;
+  }
+
+  .wue-city-input::placeholder {
+    font-size: 0.875rem;
+  }
+}
+
 .fig13-metric-note {
   font-size: 0.75rem;
   color: var(--muted);
@@ -2725,15 +2894,22 @@ a:hover {
   gap: 0.35rem;
 }
 
-.fig13-legend-item.is-muted {
-  color: var(--muted);
+.fig13-legend .wue-legend-symbol {
+  width: 0.9rem;
+  height: 0.9rem;
+  flex: 0 0 0.9rem;
 }
 
-.fig13-swatch {
+#chart-temp_ridgeline .fig13-swatch {
   width: 10px;
   height: 10px;
-  border-radius: 999px;
+  border-radius: 50%;
   flex: 0 0 auto;
+}
+
+.fig13-series-group:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
 .fig13-svg {
@@ -2755,7 +2931,7 @@ a:hover {
 
 .fig13-dot {
   stroke: var(--paper);
-  stroke-width: 1.2;
+  stroke-width: 0.75;
   cursor: pointer;
 }
 
@@ -2773,12 +2949,39 @@ a:hover {
   cursor: pointer;
 }
 
-.fig13-legend-item.is-fg.is-dimmed {
-  opacity: 0.45;
-}
-
 .fig13-legend-item.is-fg.is-focused {
   font-weight: 700;
+}
+
+/* Match the hover opacity of the temperature ridgeline chart. */
+.fig13-series-group.is-dimmed :is(.fig13-line, .fig13-dot),
+.fig14-box-group.is-dimmed :is(.fig14-whisker, .fig14-cap, .fig14-median, .fig14-mean) {
+  opacity: 0.35;
+}
+
+.fig13-series-group.is-dimmed .fig13-line,
+.fig14-box-group.is-dimmed :is(.fig14-whisker, .fig14-cap, .fig14-median, .fig14-mean) {
+  stroke: #cbd5e1;
+}
+
+.fig13-series-group.is-dimmed .fig13-dot {
+  fill: #cbd5e1;
+}
+
+.fig14-box-group.is-dimmed .fig14-box {
+  fill: #cbd5e1;
+  fill-opacity: 0.08;
+  stroke: #cbd5e1;
+  stroke-opacity: 0.35;
+}
+
+.fig14-box-group.is-focused .fig14-box {
+  fill-opacity: 0.34;
+}
+
+.fig13-legend-item.is-dimmed .wue-legend-symbol path,
+.fig14-x-axis .is-dimmed .wue-axis-symbol {
+  fill: #6b727a;
 }
 
 /* Figure 13 variant */
@@ -2906,9 +3109,9 @@ a:hover {
   fill: var(--ink, #1e293b);
 }
 
-.fig14-x-tick.is-compact {
-  font-size: 0.65rem;
-  font-weight: 500;
+.fig14-axis .wue-axis-symbol {
+  stroke: none;
+  pointer-events: none;
 }
 
 /*  Figure 15 */
@@ -3027,6 +3230,7 @@ a:hover {
     font-size: 0.64rem;
   }
 }
+
 /* Map 1 — Virginia Data Centers */
 
 #chart-M1_virginia.chart-frame {

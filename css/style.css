@@ -2907,6 +2907,10 @@ a:hover {
   flex: 0 0 auto;
 }
 
+.fig13-series-group:focus:not(:focus-visible) {
+  outline: none;
+}
+
 .fig13-series-group:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;

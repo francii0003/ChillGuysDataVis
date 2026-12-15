@@ -1,0 +1,46 @@
+{
+  "source": "ESA WorldCover 2021 v200",
+  "tiles": {
+    "N36W078": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W078_Map.tif",
+    "N39W078": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W078_Map.tif"
+  },
+  "coverage_percent": 100.0,
+  "classes": {
+    "1": [
+      "Trees and shrubs",
+      "#24664d"
+    ],
+    "2": [
+      "Grass and crops",
+      "#b7cf9b"
+    ],
+    "3": [
+      "Built-up",
+      "#b86b53"
+    ],
+    "4": [
+      "Water and wetlands",
+      "#7ba9c4"
+    ],
+    "5": [
+      "Other land",
+      "#dedbd2"
+    ]
+  },
+  "source_classes": {
+    "10": 1,
+    "20": 1,
+    "30": 2,
+    "40": 2,
+    "50": 3,
+    "60": 5,
+    "70": 5,
+    "80": 4,
+    "90": 4,
+    "95": 1,
+    "100": 5
+  },
+  "fine_resolution_m": 10,
+  "aggregation_resolution_m": 120,
+  "land_cells": 52269
+}

@@ -51,11 +51,11 @@
 
         <p class="prose">Five supporting questions guide the visualizations:</p>
         <ol class="questions prose">
-          <li>How much <strong>water does a single AI prompt use</strong>, and why do estimates differ so widely?</li>
           <li>How fast is <strong>data center electricity demand growing</strong>, and what do scenarios project for 2030&ndash;2035?</li>
           <li>Where are <strong>AI data centers concentrated</strong>, and which countries host them compared with those that benefit from them?</li>
-          <li>Which regions are most exposed in terms of <strong>local water and energy pressure</strong>, and how do energy mixes differ across countries?</li>
           <li>How much do <strong>training runs of frontier models emit</strong>, and how is this changing over time?</li>
+          <li>How much <strong>water does a single AI prompt use</strong>, and why do estimates differ so widely?</li>
+          <li>Which regions are most exposed in terms of <strong>local water and energy pressure</strong>, and how do energy mixes differ across countries?</li>
         </ol>
 
         <h3>1.2 Who this site is for</h3>
@@ -71,6 +71,9 @@
           <li><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">Stanford AI Index 2026</a>: trends in frontier model training compute and estimated carbon emissions, hardware efficiency (FLOP/s per watt) and training power draw.</li>
           <li><a href="https://arxiv.org/abs/2505.09598">How Hungry is AI? Dashboard (Jegham et al., 2025)</a>: per-prompt estimates of direct onsite cooling and indirect electricity-generation water consumption across models and prompt lengths.</li>
           <li><a href="https://dl.acm.org/doi/10.1145/3632775.3661962">OSF Water Sustainability Dataset (2019&ndash;2023)</a>: hourly/seasonal direct and indirect water usage effectiveness (WUE), weather and grid fuel-mix data across climates in US.</li>
+          <li><a href="https://cleanview.co/data-centers/virginia">Cleanview, Virginia Data Centers (from US Data Center Tracker)</a>: building-level and campus tracking of operating, under-construction, and planned data centers in Virginia (derived from the full US dataset).</li>
+          <li><a href="https://arxiv.org/abs/2304.03271">Li et al. (2023), <em>Making AI Less "Thirsty"</em></a>: methodology and spatial-temporal analysis of direct cooling and indirect electricity-generation water footprint for AI models.</li>
+          <li><a href="https://arxiv.org/abs/2508.15734">Elsworth et al. (2025), <em>Measuring the Environmental Impact of Delivering AI at Google Scale</em></a>: per-prompt energy (0.24 Wh median Gemini Apps text prompt), emissions, and water estimates across hardware, cooling, and overhead.</li>
         </ul>
         <p class="note">Most figures on data centers do not separate AI workloads from other uses, and per-prompt water estimates vary with the model, the prompt, the measurement boundary and the location. The visualizations flag these limits where they matter.</p>
       </div>
@@ -105,7 +108,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>Data: IEA, Epoch AI, Ember, LBNL, Stanford AI Index 2026, Jegham et Al. &amp; OSM. See each chart for the exact dataset, year and limitations.</p>
+      <p>Data: IEA, Epoch AI, Ember, LBNL, Stanford AI Index 2026, Jegham et Al., OSM, Cleanview, Li et Al., Elsworth et Al.. <br>See each chart for the exact dataset, year and limitations.</p>
       <p>Chill Guys, Data Visualization project, University of Genoa. Colours and fonts follow the UniGe visual identity (<a href="https://id.unige.it">id.unige.it</a>).</p>
     </div>
   </footer>

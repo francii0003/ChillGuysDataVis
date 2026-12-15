@@ -13,7 +13,6 @@
 
   <link rel="stylesheet" href="css/style.css">
   <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 </head>
 
@@ -52,13 +51,23 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>Data: ... See each chart for the exact dataset, year and limitations.</p>
+      <p>Data: Cleanview, Li et Al., Ember, Elsworth et Al.. See each chart for the exact dataset, year and limitations.</p>
       <p>Chill Guys, Data Visualization project, University of Genoa. Colours and fonts follow the UniGe visual identity (<a href="https://id.unige.it">id.unige.it</a>).</p>
     </div>
   </footer>
 
   <script type="module">
-    const charts = ["M1_Virginia"];
+    const charts = [
+      "M1_Virginia",
+      "M2_Local_Context",
+      "M3_Thermal_Footprint",
+      "M5_Proximity",
+      "M6_Annual",
+      "M7_Methodology",
+      "M8_GPT_Water",
+      "M9_CO2_World",
+      "Territory_People"
+    ];
     const figures = document.getElementById("spatial-figures");
 
     for (const name of charts) {

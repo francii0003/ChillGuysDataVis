@@ -1,0 +1,3 @@
+import { section as makeSection, renderContext } from "./local-spatial.js";
+export const section = makeSection("M2_Local_Context", "What surrounds Virginia’s data center clusters?", "The statewide map shows a concentration of projects in Northern Virginia. Zooming into Ashburn-Sterling reveals the local landscape and the distance from mapped sites.", "2", "Distance bands and dominant land-cover classes within the local study window.", "NVRC regional inventory (2024); ESA WorldCover v200 (2021), dominant class aggregated to 120 m. <br>The current Cleanview statewide project inventory is separate; its operating and planned projects are not used as historical exposures. The small state outline is for orientation only.");
+export const render = renderContext;

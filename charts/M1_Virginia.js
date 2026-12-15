@@ -79,7 +79,7 @@ export const section = `<section class="chart-section" id="M1_virginia" aria-lab
           <p><strong>What the four statuses mean:</strong> <strong>Operating</strong> facilities (355 projects, 17,488 MW) are already live on the grid; <strong>Under Construction</strong> sites (117 projects, 8,265 MW, estimated at <strong>$251.5B</strong>) are actively being built, led by large builds like Digital Realty's 177 MW IAD50 (~$4.8B) and CloudHQ's 151 MW LC8/LC11 campuses (~$4.1B each); <strong>Planned</strong> projects (430 projects, 36,250 MW across 356 reporting sites, over <strong>$1.07T</strong> in estimated investment) have been proposed or rezoned but not yet built; and <strong>Canceled</strong> entries (30 projects, 3.2%) were withdrawn or denied, showing that not every megawatt in the queue will materialize.</p>
           <p><strong>Northern concentration vs. outward sprawl:</strong> The <strong>Points Map</strong> shows how tightly existing infrastructure is packed into Northern Virginia, especially <strong>Loudoun County</strong> (300 projects, 17,861 MW) and <strong>Prince William County</strong> (173 projects, 9,188 MW). As land and grid capacity tighten in the north, developers are pushing south and into central Virginia with giant multi-hundred-million-dollar to multi-billion-dollar campuses, such as <strong>Tract Hanover</strong> (2,100 MW, ~$57B), <strong>Google Goochland</strong> (1,200 MW, ~$41.8B), <strong>Oasis Dahlgren West</strong> in King George (1,200 MW, ~$36.5B), and <strong>CleanArc VA1</strong> in Caroline (900 MW, ~$27.4B).</p>
           <p><strong>Why Northern Virginia and why it is spilling outward:</strong> Proximity to Washington, D.C., Dulles connectivity, and early fiber backbones sparked the cluster, which then snowballed through network effects, low latency, and Virginia's data center tax incentives. Now that land and high-voltage grid connections in Loudoun are tightening, new mega-campuses are spilling into neighboring and southern counties.</p>
-          <p><strong>A heated environmental and climate debate in Northern Virginia:</strong> Clustering gigawatts of power and cooling in one corridor has sparked intense scrutiny over water, grid strain, and local heat. A 2026 exploratory assessment in <a href="https://www.frontiersin.org/journals/climate/articles/10.3389/fclim.2026.1648912/full"><em>Frontiers in Climate</em></a> links Northern Virginia's dense data center buildout to urban heat island pressures and reports nearly <strong>7.57 billion liters (2 billion gallons)</strong> of water consumed in 2023 (+63% since 2019). Meanwhile, local heat mapping in Fairfax County—building on satellite data from <a href="https://www.fairfaxcounty.gov/environment-energy-coordination/resilient-fairfax">Resilient Fairfax / NASA DEVELOP</a> and a 2026 state energy-weather modeling partnership with <a href="https://www.energy.virginia.gov/">Virginia Energy and NASA Langley</a>—highlights how urban heat islands and regional climate interact with energy demand, while groups like the <a href="https://www.novaregion.org/DocumentCenter/View/15172">Northern Virginia Regional Commission</a> explore district energy to capture and reuse data center waste heat.</p>
+          <p><strong>A heated environmental and climate debate in Northern Virginia:</strong> Clustering gigawatts of power and cooling in one corridor has sparked intense scrutiny over water, grid strain, and local heat. A 2026 exploratory assessment in <a href="https://www.frontiersin.org/journals/climate/articles/10.3389/fclim.2026.1648912/full"><em>Frontiers in Climate</em></a> links Northern Virginia's dense data center buildout to urban heat island pressures and reports nearly <strong>7.57 billion liters</strong> of water consumed in 2023 (+63% since 2019). Meanwhile, local heat mapping in Fairfax County, building on satellite data from <a href="https://www.fairfaxcounty.gov/environment-energy-coordination/resilient-fairfax">Resilient Fairfax / NASA DEVELOP</a> and a 2026 state energy-weather modeling partnership with <a href="https://www.energy.virginia.gov/">Virginia Energy and NASA Langley</a>, highlights how urban heat islands and regional climate interact with energy demand, while groups like the <a href="https://www.novaregion.org/DocumentCenter/View/15172">Northern Virginia Regional Commission</a> explore district energy to capture and reuse data center waste heat.</p>
         </div>
       </div>
     </section>`;
@@ -159,6 +159,8 @@ export async function render(sectionRoot) {
   let fillMetric = "count"; // "count" | "mw"
   let regionFocus = "state"; // "state" | "nova"
   let pinnedProject = null;
+  let btnResetZoom = null;
+  let onResetZoomClick = null;
 
   host.innerHTML = "";
   const root = d3.select(host);
@@ -291,15 +293,27 @@ export async function render(sectionRoot) {
   btnFill.on("click", () => {
     if (viewMode === "fill") return;
     viewMode = "fill";
+    statusFilter = "All";
     closeCallout();
     renderAll();
   });
 
   function renderContextControls() {
     contextControls.html("");
+    btnResetZoom = null;
 
     if (viewMode === "points") {
       const zoomGroup = contextControls.append("div").attr("class", "m1-pill-group");
+
+      btnResetZoom = zoomGroup.append("button")
+        .attr("type", "button")
+        .attr("class", "m1-filter-pill m1-reset-pill")
+        .style("display", "none")
+        .text("Reset zoom")
+        .on("click", () => {
+          if (onResetZoomClick) onResetZoomClick();
+        });
+
       zoomGroup.append("button")
         .attr("type", "button")
         .attr("class", `m1-filter-pill${regionFocus === "state" ? " is-active" : ""}`)
@@ -341,12 +355,12 @@ export async function render(sectionRoot) {
 
   function renderPointsView() {
     const width = Math.max(680, Math.min(920, host.clientWidth || 820));
-    const height = 460;
+    const height = 465;
 
     const projection = d3.geoConicConformal()
       .parallels([37, 39])
       .rotate([78.5, 0])
-      .fitExtent([[22, 18], [width - 22, height - 46]], vaStateMesh);
+      .fitExtent([[22, 16], [width - 22, height - 54]], vaStateMesh);
 
     const path = d3.geoPath(projection);
 
@@ -394,6 +408,11 @@ export async function render(sectionRoot) {
       .domain([0, maxMw])
       .range([2.6, 17]);
 
+    // Tiny sample circles specifically for the bottom-left legend
+    const legendRScale = d3.scaleSqrt()
+      .domain([0, maxMw])
+      .range([1.1, 5.5]);
+
     const visibleRows = statusFilter === "All"
       ? geoRows
       : geoRows.filter(d => d.status === statusFilter);
@@ -439,15 +458,30 @@ export async function render(sectionRoot) {
     const zoom = d3.zoom()
       .scaleExtent([1, 14])
       .on("zoom", event => {
-        const k = event.transform.k;
-        mapLayer.attr("transform", event.transform);
+        const t = event.transform;
+        const k = t.k;
+        mapLayer.attr("transform", t);
         pointsG.selectAll("circle")
           .attr("r", d => (hasNum(d.mw) ? rScale(d.mw) : 2.5) / Math.pow(k, 0.55))
           .style("stroke-width", `${0.75 / Math.pow(k, 0.5)}px`);
         hubG.style("opacity", k > 3.2 ? 0 : 1);
+
+        if (btnResetZoom) {
+          const isDefault = Math.abs(k - 1) < 0.02 && Math.abs(t.x) < 2 && Math.abs(t.y) < 2;
+          btnResetZoom.style("display", isDefault ? "none" : "inline-flex");
+        }
       });
 
     svg.call(zoom);
+
+    onResetZoomClick = () => {
+      if (regionFocus === "nova") {
+        regionFocus = "state";
+        renderAll();
+      } else {
+        svg.transition().duration(300).call(zoom.transform, d3.zoomIdentity);
+      }
+    };
 
     if (regionFocus === "nova") {
       const novaCenter = projection([-77.48, 38.92]);
@@ -459,43 +493,62 @@ export async function render(sectionRoot) {
       }
     }
 
+    // Compact, well-separated bottom legend bar
     const legendBar = svg.append("g")
       .attr("class", "m1-size-legend")
-      .attr("transform", `translate(22, ${height - 28})`);
+      .attr("transform", `translate(16, ${height - 16})`);
+
+    legendBar.append("rect")
+      .attr("x", -6)
+      .attr("y", -11)
+      .attr("width", 286)
+      .attr("height", 18)
+      .attr("rx", 4)
+      .attr("fill", "rgba(252, 252, 253, 0.92)")
+      .attr("stroke", "#e2e8f0")
+      .attr("stroke-width", 0.6);
 
     const sampleMws = [50, 300, 1000, 2100];
-    let cursorX = 0;
+    let cursorX = 2;
+
     legendBar.append("text")
-      .attr("x", 0)
-      .attr("y", 4)
+      .attr("x", cursorX)
+      .attr("y", 0.5)
       .attr("class", "m1-legend-title")
+      .style("font-size", "6.5px")
       .text("Facility capacity:");
-    cursorX += 98;
+    cursorX += 58;
 
     sampleMws.forEach(mw => {
-      const r = rScale(mw);
+      const r = legendRScale(mw);
+      const cx = cursorX + r;
+
       legendBar.append("circle")
-        .attr("cx", cursorX + r)
-        .attr("cy", 0)
+        .attr("cx", cx)
+        .attr("cy", -1.5)
         .attr("r", r)
         .attr("fill", "none")
         .attr("stroke", "#475569")
-        .attr("stroke-width", 1.1);
+        .attr("stroke-width", 0.75);
 
       const label = mw >= 1000 ? `${(mw / 1000).toFixed(1)} GW` : `${mw} MW`;
+      const textX = cx + r + 3.5;
+
       legendBar.append("text")
-        .attr("x", cursorX + r * 2 + 5)
-        .attr("y", 4)
+        .attr("x", textX)
+        .attr("y", 0.5)
+        .style("font-size", "6.5px")
         .text(label);
 
-      cursorX += r * 2 + 48;
+      cursorX = textX + 34;
     });
 
     svg.append("text")
-      .attr("x", width - 22)
-      .attr("y", height - 10)
+      .attr("x", width - 16)
+      .attr("y", height - 15.5)
       .attr("text-anchor", "end")
       .attr("class", "m1-zoom-hint")
+      .style("font-size", "7px")
       .text("Scroll or drag to zoom · Click any circle for project details");
   }
 
@@ -626,6 +679,8 @@ export async function render(sectionRoot) {
   function renderAll() {
     btnPoints.classed("is-active", viewMode === "points");
     btnFill.classed("is-active", viewMode === "fill");
+
+    kpiStrip.style("display", viewMode === "points" ? null : "none");
 
     kpiStrip.selectAll(".m1-kpi-card")
       .classed("is-active", function () {

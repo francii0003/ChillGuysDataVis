@@ -1,3 +1,0 @@
-import { section as makeSection, renderMethods } from "./local-spatial.js";
-export const section = makeSection("M7_Methodology", "Data, masking and limitations", "The validity of the comparison depends on the underlying satellite observations and quality filters.", "Methodology", "Scene coverage and reproducibility information.", "USGS Landsat 8 C2 L2; NVRC; ESA WorldCover; Annual NLCD where available. <a href=\"https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands\">USGS quality bands</a> · <a href=\"https://www.usgs.gov/centers/eros/science/annual-nlcd-data-access\">NLCD</a> · <a href=\"https://esa-worldcover.org/en/data-access\">ESA</a>.");
-export const render = renderMethods;

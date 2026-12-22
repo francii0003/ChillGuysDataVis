@@ -9,7 +9,7 @@ export const section = `<section class="chart-section" id="packing" aria-labelle
         <p class="chart-placeholder">Loading chart…</p>
       </div>
       <figcaption class="figure-caption">
-        <p class="figure-title"><strong>Figure 6.</strong> Operating AI data centers by macroarea, owner and site (area = megawatts).</p>
+        <p class="figure-title"><strong>Figure 4.</strong> Operating AI data centers by macroarea, owner and site (area = megawatts).</p>
         <details class="chart-data-details">
           <summary class="chart-data-summary">
             <span><strong>Data:</strong> Epoch AI, 2025</span>
@@ -31,7 +31,7 @@ export const section = `<section class="chart-section" id="packing" aria-labelle
     <div class="chart-text">
       <p>Just as <a href="#grouped">Figure 3</a> showed that roughly nine in ten of the largest AI compute clusters are owned or used by US actors, it is no surprise that most of the biggest data centers sit in the United States. Within this concentrated market, six companies: <strong>Google (21.0% of total MW)</strong>, <strong>Meta (15.4%)</strong>, <strong>Amazon (12.4%)</strong>, <strong>Microsoft (10.0%)</strong>, <strong>SpaceXAI (8.6%)</strong>, and <strong>Oracle (5.9%)</strong>, account for <strong>nearly three-quarters (73.4%)</strong> of all operating capacity in the sample.</p>
       <p>They combine global reach with very local footprints: while the United States hosts <strong>60 of the 76 facilities</strong>, major operators also extend into Europe and Asia Pacific, such as Google in the United Kingdom, Oracle in Indonesia, CoreWeave in Norway, and ByteDance in both China and Malaysia. </p>   
-      <p>Taken together, these first six charts make it clear that the <strong>United States</strong> stands out as the powerhouse of the AI data center sector. So, starting from <a href="#sankey">Figure 7</a>, also drawing on US-focused data center data, we zoom in more closely on the United States.</p> </div>
+      <p>Taken together, these first four figures make it clear that the <strong>United States</strong> stands out as the powerhouse of the AI data center sector. So, starting from <a href="#sankey">Figure 5</a>, also drawing on US-focused data center data, we zoom in more closely on the United States.</p> </div>
   </div>
 </section>`;
 

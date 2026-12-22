@@ -10,7 +10,7 @@ export const section = `<section class="chart-section" id="M9_CO2_World" aria-la
             <p class="chart-placeholder">Loading map…</p>
           </div>
           <figcaption class="figure-caption">
-            <p class="figure-title"><strong>Map 9.</strong> CO₂ emitted by one median AI text prompt (0.24 Wh) on each country.</p>
+            <p class="figure-title"><strong>Map 1.</strong> CO₂ emitted by one median AI text prompt (0.24 Wh) on each country.</p>
             <details class="chart-data-details">
               <summary class="chart-data-summary">
                 <span><strong>Data:</strong> Ember; Google, Elsworth et al. (2025)</span>
@@ -34,6 +34,7 @@ export const section = `<section class="chart-section" id="M9_CO2_World" aria-la
         <div class="chart-text">
           <p><strong>Where the numbers come from:</strong> each country's value comes from multiplying <strong>0.24 Wh</strong> (the electricity used by a median AI text prompt (Elsworth et al., 2025, including accelerators, host hardware and data-center overhead)) by that country's <strong>2024 grid carbon intensity</strong> in g CO₂/kWh (Ember via Our World in Data). On its own, <strong>0.24 Wh</strong> is tiny: roughly the energy of a <strong>12 W LED bulb running for 72 seconds</strong> (or a 60 W bulb for ~14 seconds).</p>
           <p><strong>Why geography flips the impact:</strong> grids built on hydro, nuclear and wind keep emissions very low, as in <strong>Norway</strong> (7.1 mg), <strong>Sweden</strong> (8.4 mg) and <strong>France</strong> (9.7 mg), whereas fossil-heavy grids push them much higher, as in <strong>Poland</strong> (146 mg), <strong>India</strong> (169 mg) and <strong>South Africa</strong> (172 mg), with the <strong>world average at 113 mg</strong>.<br> Because 0.24 Wh is 0.00024 kWh, <strong>mg per prompt equals kg per million prompts</strong> (240 kWh total): one million prompts emit about <strong>8.4 kg of CO₂ in Sweden</strong> (roughly 55–60 km in an average car at ~150 g/km) versus about <strong>169 kg in India</strong> (over 1,100 km).</p>
+          <p><strong>Next, the same question for water.</strong> Electricity is only one of the resources behind a prompt: cooling and power generation also consume water. <a href="#M8_gpt3_water">Map 2</a> repeats the exercise, running the same model in different places to see how much water it drinks.</p>
         </div>
       </div>
     </section>`;

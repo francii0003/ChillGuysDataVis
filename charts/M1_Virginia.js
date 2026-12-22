@@ -56,7 +56,7 @@ export const section = `<section class="chart-section" id="M1_virginia" aria-lab
             <p class="chart-placeholder">Loading map…</p>
           </div>
           <figcaption class="figure-caption">
-            <p class="figure-title"><strong>Map 1.</strong> Virginia data center projects by status, capacity (<strong>MW</strong>), and state share.</p>
+            <p class="figure-title"><strong>Map 3.</strong> Virginia data center projects by status, capacity (<strong>MW</strong>), and state share.</p>
             <details class="chart-data-details">
               <summary class="chart-data-summary">
                 <span><strong>Data:</strong> Cleanview Virginia Data Centers Sample (932 projects)</span>

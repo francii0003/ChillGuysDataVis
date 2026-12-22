@@ -9,7 +9,7 @@ export const section = `<section class="chart-section" id="prompt_energy_carbon"
             <p class="chart-placeholder">Loading chart…</p>
           </div>
           <figcaption class="figure-caption">
-            <p class="figure-title"><strong>Figure 10.</strong> Medium-length prompt energy consumption and carbon emissions across 2024 and 2025 models.</p>
+            <p class="figure-title"><strong>Figure 8.</strong> Medium-length prompt energy consumption and carbon emissions across 2024 and 2025 models.</p>
             <details class="chart-data-details">
               <summary class="chart-data-summary">
                 <span><strong>Data:</strong> Stanford AI Index 2026</span>
@@ -33,7 +33,7 @@ export const section = `<section class="chart-section" id="prompt_energy_carbon"
           <p><strong>What &ldquo;medium-length prompt&rdquo; means:</strong> In the Stanford AI Index 2026 (Jegham et al., 2025), a &ldquo;medium-length prompt&rdquo; is standardized as <strong>~1,000 input tokens and ~1,000 output tokens</strong>, roughly <strong>750 words of input and 750 words of output</strong> (about 1.5–2 pages of text each). That is far heavier than a quick one-line chat question, though smaller than a long multi-document workflow.</p>          
           <p><strong>Visible jump in a single year:</strong> Even across a limited set of models per year, moving from 2024 to 2025 shifts the carbon median from <strong>1.31 gCO<sub>2</sub>e</strong> to <strong>2.84 gCO<sub>2</sub>e</strong> (and the energy median from <strong>4.13 Wh</strong> to <strong>10.12 Wh</strong>), while reaching peaks of <strong>13.95 gCO<sub>2</sub>e</strong> and <strong>23.24 Wh</strong> on DeepSeek V3.2 Exp.</p>
           <p><strong>What those numbers look like in practice:</strong> Putting a single medium-length prompt on the dashed <strong>10 Wh</strong> and <strong>10 gCO<sub>2</sub>e</strong> reference lines makes the scale immediate, several 2025 models sit above <strong>1 hour of a 10 W LED bulb</strong> or roughly <strong>one full smartphone charge</strong>, with <strong>DeepSeek V3.2 Exp</strong> reaching <strong>23.24 Wh</strong> (more than two hours of that LED bulb) and <strong>13.95 gCO<sub>2</sub>e</strong> on just one prompt.</p>
-          <p>Energy and carbon are only two sides of the same medium-length prompt: keeping the exact same models and benchmark setup, <a href="#chart-prompt_water">the next chart</a> tracks how much <strong>water</strong> each prompt requires, shifting our focus from electricity and emissions to data-center water demand.</p>
+          <p>Energy and carbon are only two sides of the same medium-length prompt: keeping the exact same models and benchmark setup, <a href="#prompt_water">the next chart</a> tracks how much <strong>water</strong> each prompt requires, shifting our focus from electricity and emissions to data-center water demand.</p>
         </div>
       </div>
     </section>`;
@@ -520,6 +520,7 @@ export async function render(sectionRoot) {
   }
 
   function renderChart() {
+    frame.classList.toggle("is-carbon", isCo2Mode());
     btnBarsWh.attr("aria-pressed", viewMode === "bars_wh");
     btnBoxWh.attr("aria-pressed", viewMode === "box_wh");
     btnBarsCo2.attr("aria-pressed", viewMode === "bars_co2");

@@ -4,12 +4,12 @@ const GLASS_ML = 200;
 export const section = `<section class="chart-section" id="openai_o3pro" aria-labelledby="openai_o3pro-title">
       <div class="container">
         <h2 id="openai_o3pro-title">How many glasses of water does a single model use across everyday tasks?</h2>
-        <p class="chart-lede"><strong>Extra chart:</strong> Even though this is not strictly a time-distribution view, it is ideal for showing that &ldquo;how much water does AI use?&rdquo; is really a big <em>&ldquo;it depends&rdquo;</em>, and the very first factor it depends on is <strong>what we actually ask</strong>. Focusing on <strong>OpenAI o3-pro</strong> (<strong>188.99 mL</strong> per medium-length prompt in <a href="#chart-prompt_water">Figure 11</a>), water demand scales from a quick sip on short questions to nearly <strong>10 glasses</strong> (~1.89 L) across a 10-prompt study or coding session.</p>        <figure class="figure">
+        <p class="chart-lede">This view shows that &ldquo;how much water does AI use?&rdquo; is really a big <em>&ldquo;it depends&rdquo;</em>, and the very first factor it depends on is <strong>what we actually ask</strong>. Focusing on <strong>OpenAI o3-pro</strong> (<strong>188.99 mL</strong> per medium-length prompt in <a href="#prompt_water">Figure 9</a>), water demand scales from a quick sip on short questions to nearly <strong>10 glasses</strong> (~1.89 L) across a 10-prompt study or coding session.</p>        <figure class="figure">
           <div class="chart-frame" id="chart-openai_o3pro">
             <p class="chart-placeholder">Loading chart…</p>
           </div>
           <figcaption class="figure-caption">
-            <p class="figure-title"><strong>Figure 12.</strong> Water consumption of <strong>OpenAI o3-pro</strong> across 7 everyday prompt scenarios, measured in <strong>200 mL glasses</strong>.</p>
+            <p class="figure-title"><strong>Figure 10.</strong> Water consumption of <strong>OpenAI o3-pro</strong> across 7 everyday prompt scenarios, measured in <strong>200 mL glasses</strong>.</p>
             <details class="chart-data-details">
               <summary class="chart-data-summary">
                 <span><strong>Data:</strong> How Hungry is AI?</span>
@@ -19,7 +19,7 @@ export const section = `<section class="chart-section" id="openai_o3pro" aria-la
                 <span class="notes-toggle">Notes <span class="plus-icon" aria-hidden="true">+</span></span>
               </summary>
               <p class="chart-note">
-                Each glass represents <strong>200 mL</strong> of water. The <strong>Medium prompt</strong> row (<strong>188.99 mL</strong>, 1,000 input / 1,000 output tokens) matches the benchmark value for <strong>OpenAI o3-pro</strong> in Figure 11; other scenarios are scaled proportionally by token workload under the same reasoning profile, grid mix, and cooling setup.
+                Each glass represents <strong>200 mL</strong> of water. The <strong>Medium prompt</strong> row (<strong>188.99 mL</strong>, 1,000 input / 1,000 output tokens) matches the benchmark value for <strong>OpenAI o3-pro</strong> in Figure 9; other scenarios are scaled proportionally by token workload under the same reasoning profile, grid mix, and cooling setup.
               </p>
             </details>
           </figcaption>
@@ -31,7 +31,7 @@ export const section = `<section class="chart-section" id="openai_o3pro" aria-la
         <div class="chart-text">
           <p><strong>Same model, very different footprint:</strong> Using <strong>OpenAI o3-pro</strong> as a single reference point shows how much task length and reasoning depth shape water demand, from <strong>~38 mL</strong> on a short question to <strong>188.99 mL</strong> on a medium prompt and <strong>~416 mL</strong> on a long document analysis.</p>
           <p><strong>Sessions add up fast:</strong> Single-prompt numbers look small in isolation, yet a single 10-prompt coding or study session on a heavy reasoning model accumulates <strong>~1.89 liters</strong> of water, roughly <strong>9.5 glasses</strong> of 200 mL.</p>
-          <p>What we ask is only the first <em>&ldquo;it depends&rdquo;</em>: <a href="#wue_seasonal">the next chart</a> turns to <strong>where and when</strong> that compute runs, looking at how water efficiency shifts across US cities with their seasonal climate and power grid.</p>
+          <p>What we ask is only the first <em>&ldquo;it depends&rdquo;</em>: <a href="#heatmap">the next act</a> turns to <strong>where and when</strong> that compute runs, looking at how water efficiency shifts across US cities with their seasonal climate and power grid.</p>
           </div>
       </div>
     </section>`;

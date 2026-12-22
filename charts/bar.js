@@ -29,6 +29,7 @@ export const section = `<section class="chart-section" id="bar" aria-labelledby=
     <div class="chart-text">
       <p>What stands out most is the pace of that jump: in just six years, the new electricity added each year by data centers is projected to exceed the entire 416 TWh consumed worldwide in 2024. The <strong>United States (+243 TWh) and China (+175 TWh)</strong> alone account for 418 TWh of that growth, or <strong>nearly four fifths of the global increase</strong>.</p>
       <p>Rest of Asia Pacific adds 53 TWh, Europe adds 45 TWh, and the rest of the world adds 14 TWh. Even combined, every other region grows by less than a third of the United States and China together.</p>
+      <p>To put the 2030 total of about <strong>946 TWh</strong> in perspective: it is slightly more than the <strong>entire annual electricity consumption of Japan today</strong>, as the IEA itself notes, a country of 124 million people with one of the largest industrial economies in the world. In other words, within six years the world's data centers would need, on their own, the electricity of a whole G7 nation.</p>
       <p>It is no coincidence that the sharpest surges sit right where the biggest cloud and AI operators are concentrated. <a href="#grouped">Figure 3</a> looks closer at who owns AI computing capacity and who uses it.</p>
     </div>
   </div>

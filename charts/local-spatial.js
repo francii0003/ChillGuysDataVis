@@ -819,7 +819,7 @@ export async function renderContext(sectionRoot) {
     el(
       'p',
       'cg-note',
-      'Map 1 uses a separate statewide project list. The local 2024 inventory includes existing or permitted sites, not confirmed historical operating facilities.'
+      'Map 3 uses a separate statewide project list. The local 2024 inventory includes existing or permitted sites, not confirmed historical operating facilities.'
     )
   );
 

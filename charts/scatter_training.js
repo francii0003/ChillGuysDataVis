@@ -7,7 +7,7 @@ export const section = `<section class="chart-section" id="scatter-training" ari
             <p class="chart-placeholder">Loading chart…</p>
           </div>
           <figcaption class="figure-caption">
-            <p class="figure-title"><strong>Figure 9.</strong> Frontier AI training compute (2012-2026) and estimated training CO<sub>2</sub>e across notable models.</p>
+            <p class="figure-title"><strong>Figure 7.</strong> Frontier AI training compute (2012-2026) and estimated training CO<sub>2</sub>e across notable models.</p>
             <details class="chart-data-details">
               <summary class="chart-data-summary">
                 <span><strong>Data:</strong> Epoch AI &amp; Stanford AI Index, 2026</span>

@@ -31,7 +31,7 @@ export const section = `<section class="chart-section" id="grouped" aria-labelle
       <p>Nine of the ten major companies listed are based in the United States, underscoring how heavily frontier AI infrastructure is concentrated there, with ByteDance (464 MW) standing out as the main Chinese operator. </p>
       <p>Comparing ownership and usage also reveals two distinct models: hyperscalers such as Google (3,179 MW), Meta (2,335 MW), Amazon (1,870 MW), and Microsoft (1,519 MW) <strong>both own and operate massive physical capacity</strong>.</p>
       <p>By contrast, frontier AI labs like OpenAI (1,558 MW as a user) and Anthropic (1,212 MW) <strong>own zero operating capacity here</strong>, relying instead on cloud giants and specialized infrastructure providers such as Oracle (896 MW) and CoreWeave (679 MW).</p>
-      <p>Readers interested in exploring individual facilities in detail can jump to <a href="#packing">Figure 6</a>. Next, however, <a href="#heatmap">Figure 4</a> turns to a critical environmental question: how clean is the electricity powering the grids where these data centers are built?</p>
+      <p>Next, <a href="#packing">Figure 4</a> shows how this capacity is spread across countries, owners and sites.</p>
     </div>
   </div>
 </section>`;

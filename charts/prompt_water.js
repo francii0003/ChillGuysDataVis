@@ -12,7 +12,7 @@ export const section = `<section class="chart-section" id="prompt_water" aria-la
             <p class="chart-placeholder">Loading chart…</p>
           </div>
           <figcaption class="figure-caption">
-            <p class="figure-title"><strong>Figure 11.</strong> Estimated total water consumption per medium-length prompt across the top 15 models in 2024 and 2025.</p>
+            <p class="figure-title"><strong>Figure 9.</strong> Estimated total water consumption per medium-length prompt across the top 15 models in 2024 and 2025.</p>
             <details class="chart-data-details">
               <summary class="chart-data-summary">
                 <span><strong>Data:</strong> How Hungry is AI?</span>
@@ -34,7 +34,7 @@ export const section = `<section class="chart-section" id="prompt_water" aria-la
         </div>
         <div class="chart-text">
           <p><strong>Same pattern as energy and carbon:</strong> Keeping the exact same medium-length prompt yardstick, water demand climbs sharply between 2024 and 2025 among the top 15 models per year, with the median rising from <strong>23.56 mL</strong> to <strong>34.08 mL</strong>.</p>
-          <p><strong>Indirect electricity water dominates:</strong> As we already saw in <a href="comparison.html#water_us">Figure 8</a>, across these top models the vast majority of water demand comes from off-site electricity generation rather than direct server cooling, so power-hungry reasoning runs and water-intensive grids compound each other.</p>
+          <p><strong>Indirect electricity water dominates:</strong> As we already saw in <a href="#water-us">Figure 6</a>, across these top models the vast majority of water demand comes from off-site electricity generation rather than direct server cooling, so power-hungry reasoning runs and water-intensive grids compound each other.</p>
           <p>On the most water-intensive models, a single medium-length prompt alone consumes nearly a standard drinking glass (~200 mL), led by <strong>OpenAI&rsquo;s o3-pro</strong> (<strong>188.99 mL</strong>) and <strong>DeepSeek&rsquo;s DeepSeek V3.2 Exp</strong>, well above the <strong>100 mL</strong> half-glass benchmark.</p>
           <p>Now that we have seen how models compare on a single standardized prompt, <a href="#openai_o3pro">the next chart</a> zooms in on <strong>one single model</strong> (<strong>OpenAI o3-pro</strong>) to show how water consumption changes depending on what we actually ask our favorite GenAI to do, from a quick factual question to a full study or coding session.</p>
         </div>

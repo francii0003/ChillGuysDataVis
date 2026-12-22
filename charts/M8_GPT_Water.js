@@ -19,7 +19,7 @@ export const section = `<section class="chart-section" id="M8_gpt3_water" aria-l
             <p class="chart-placeholder">Loading map…</p>
           </div>
           <figcaption class="figure-caption">
-            <p class="figure-title"><strong>Map 8.</strong> GPT-3 operational water consumption by country and U.S. state.</p>
+            <p class="figure-title"><strong>Map 2.</strong> GPT-3 operational water consumption by country and U.S. state.</p>
             <details class="chart-data-details">
               <summary class="chart-data-summary">
                 <span><strong>Data:</strong> Li et al., <em>Making AI Less Thirsty</em>; Microsoft</span>
@@ -43,6 +43,7 @@ export const section = `<section class="chart-section" id="M8_gpt3_water" aria-l
         <div class="chart-text">
           <p><strong>Why the same model drinks differently across the map:</strong> An AI query's operational water footprint depends on two local levers: how much water a data center evaporates on-site to cool its servers (<em>On-site WUE</em>) and how much water power plants evaporate off-site to generate the electricity feeding the local grid (<em>Off-site EWIF</em>). <br><strong>Washington State</strong> ranks worst (47.5 ml per request; 10.5 queries per 500 ml bottle) primarily because its hydropower-heavy grid carries a very high reservoir evaporation intensity (<strong>9.50 L/kWh</strong>), compounded by evaporative cooling on-site (0.95 L/kWh). <br>By contrast, <strong>Ireland</strong> ranks best (7.1 ml per request; 70.4 queries per 500 ml bottle) thanks to a cool, humid Atlantic climate that enables water-thrifty free-air cooling year-round (<strong>0.02 L/kWh</strong> on-site) paired with a wind based grid with low water intensity (<strong>1.48 L/kWh</strong> off-site).</p>
           <p><strong>Why so many industrialized countries are hatched (missing public data):</strong> Major cloud markets across Europe, East Asia, and North America, including Germany, the United Kingdom, Italy, Japan, South Korea, and Canada, appear hatched because facility-level water reporting remains largely voluntary and fragmented. Operators rarely disclose site-by-site on-site water consumption per unit of IT energy (and Microsoft shifted in 2024–2025 toward aggregated regional averages), while standardized national electricity water-intensity factors (EWIF) are still unavailable or inconsistent across many grids, leaving much of AI's real-world water footprint opaque even in heavily digitized economies.</p>
+          <p><strong>From places to seasons.</strong> Even in one place the answer is not fixed, because weather and the power mix change through the year. <a href="#wue_seasonal">Figure 13</a> follows water efficiency (WUE) month by month in four US cities with very different climates and grids: <strong>Miami</strong>, <strong>Seattle</strong>, <strong>Fargo</strong> and <strong>New York City</strong>.</p>
         </div>
       </div>
     </section>`;

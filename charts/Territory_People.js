@@ -167,12 +167,7 @@ export const section = `<section class="chart-section" id="Territory_People" ari
           <div class="territory_people-grid" role="list" aria-label="Local impacts on land, water, and communities">
             <article class="territory_people-card" role="listitem">
               <div class="territory_people-card-head">
-                <span class="territory_people-icon territory_people-icon-land" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M3 17l6-6 4 4 8-8"/>
-                    <path d="M17 7h4v4"/>
-                  </svg>
-                </span>
+                <span class="territory_people-icon territory_people-icon-land" aria-hidden="true"><svg class="tp-badge" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true"><rect width="100" height="100" fill="#a9703a"/><path d="M0 62C25 45 50 70 100 50V100H0Z" fill="#5a3818"/><path d="M0 80C30 68 60 90 100 74V100H0Z" fill="#3b240f"/></svg></span>
                 <span class="territory_people-tag">LAND</span>
               </div>
               <h3 class="territory_people-title">More than server halls</h3>
@@ -181,11 +176,7 @@ export const section = `<section class="chart-section" id="Territory_People" ari
 
             <article class="territory_people-card" role="listitem">
               <div class="territory_people-card-head">
-                <span class="territory_people-icon territory_people-icon-water" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M12 3.2C12 3.2 5.5 10.8 5.5 15.2a6.5 6.5 0 0 0 13 0C18.5 10.8 12 3.2 12 3.2Z"/>
-                  </svg>
-                </span>
+                <span class="territory_people-icon territory_people-icon-water" aria-hidden="true"><svg class="tp-badge" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true"><rect width="100" height="100" fill="#14708a"/><path d="M10 52q10-8 20 0t20 0 20 0 20 0M10 70q10-8 20 0t20 0 20 0 20 0" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/><path d="M50 12S34 32 34 42a16 16 0 0 0 32 0C66 32 50 12 50 12Z" fill="#fff"/></svg></span>
                 <span class="territory_people-tag">WATER</span>
               </div>
               <h3 class="territory_people-title">Cooling vs. daily needs</h3>
@@ -194,14 +185,7 @@ export const section = `<section class="chart-section" id="Territory_People" ari
 
             <article class="territory_people-card" role="listitem">
               <div class="territory_people-card-head">
-                <span class="territory_people-icon territory_people-icon-voice" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-                    <circle cx="9" cy="7" r="4"/>
-                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                  </svg>
-                </span>
+                <span class="territory_people-icon territory_people-icon-voice" aria-hidden="true"><svg class="tp-badge" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true"><rect width="100" height="100" fill="#f2cf5b"/><circle cx="35" cy="40" r="6" fill="#12452f"/><circle cx="65" cy="40" r="6" fill="#12452f"/><path d="M26 58q24 28 48 0" fill="none" stroke="#12452f" stroke-width="6" stroke-linecap="round"/></svg></span>
                 <span class="territory_people-tag">COMMUNITIES</span>
               </div>
               <h3 class="territory_people-title">Unequal say, unequal risk</h3>
@@ -249,10 +233,11 @@ function loadAtlas() {
   return atlasPromise;
 }
 
+const BADGES = {land:`<svg class="tp-badge" viewBox="0 0 100 100" width="20" height="20" aria-hidden="true"><rect width="100" height="100" fill="#a9703a"/><path d="M0 62C25 45 50 70 100 50V100H0Z" fill="#5a3818"/><path d="M0 80C30 68 60 90 100 74V100H0Z" fill="#3b240f"/></svg>`,water:`<svg class="tp-badge" viewBox="0 0 100 100" width="20" height="20" aria-hidden="true"><rect width="100" height="100" fill="#14708a"/><path d="M10 52q10-8 20 0t20 0 20 0 20 0M10 70q10-8 20 0t20 0 20 0 20 0" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/><path d="M50 12S34 32 34 42a16 16 0 0 0 32 0C66 32 50 12 50 12Z" fill="#fff"/></svg>`,communities:`<svg class="tp-badge" viewBox="0 0 100 100" width="20" height="20" aria-hidden="true"><rect width="100" height="100" fill="#f2cf5b"/><circle cx="35" cy="40" r="6" fill="#12452f"/><circle cx="65" cy="40" r="6" fill="#12452f"/><path d="M26 58q24 28 48 0" fill="none" stroke="#12452f" stroke-width="6" stroke-linecap="round"/></svg>`};
 const PILLAR_COLORS = {
-  land: "#d97706",
-  water: "#0284c7",
-  communities: "#dc2626"
+  land: "#a9703a",
+  water: "#14708a",
+  communities: "#e0a526"
 };
 
 export async function render(sectionRoot) {
@@ -296,7 +281,7 @@ export async function render(sectionRoot) {
       .html(
         f.id === "all"
           ? f.label
-          : `<span class="territory_people-dot" style="background:${PILLAR_COLORS[f.id]}"></span>${f.label}`
+          : `${BADGES[f.id]}${f.label}`
       )
       .on("click", () => {
         if (activePillar === f.id) return;
@@ -382,7 +367,7 @@ export async function render(sectionRoot) {
     detailCol.html(`
       <div class="territory_people-detail-top">
         <span class="territory_people-detail-badge" style="background:${col}18; color:${col}; border-color:${col}44;">
-          <span class="territory_people-dot" style="background:${col}"></span>${c.pillarLabel}
+          ${BADGES[c.pillar]}${c.pillarLabel}
         </span>
         <span class="territory_people-detail-region">${c.region}</span>
       </div>

@@ -5,13 +5,13 @@ const CSV_FILE = "08_bar_water_direct_vs_indirect_2023.csv";
 export const section = `<section class="chart-section" id="water-us" aria-labelledby="water-us-title">
   <div class="container">
     <h2 id="water-us-title">How much water do US data centers use, on site and through the electricity they consume?</h2>
-    <p class="chart-lede">Alongside the <strong>176 TWh</strong> of electricity traced in <a href="#sankey">Figure 7</a>, US data centers carry a two-part water footprint in 2023: <strong>direct water consumption</strong> evaporated on site for cooling (<strong>66.0 billion liters</strong>, or <strong>0.38 L/kWh</strong>), and <strong>indirect water consumption</strong> evaporated at power plants to generate that electricity (<strong>~795.5 billion liters</strong>, or <strong>4.52 L/kWh</strong>): roughly <strong>12 times</strong> the on-site total!</p>
+    <p class="chart-lede">Alongside the <strong>176 TWh</strong> of electricity traced in <a href="#sankey">Figure 5</a>, US data centers carry a two-part water footprint in 2023: <strong>direct water consumption</strong> evaporated on site for cooling (<strong>66.0 billion liters</strong>, or <strong>0.38 L/kWh</strong>), and <strong>indirect water consumption</strong> evaporated at power plants to generate that electricity (<strong>~795.5 billion liters</strong>, or <strong>4.52 L/kWh</strong>): roughly <strong>12 times</strong> the on-site total!</p>
     <figure class="figure">
       <div class="chart-frame" id="chart-water-us">
         <p class="chart-placeholder">Loading chart…</p>
       </div>
       <figcaption class="figure-caption">
-        <p class="figure-title"><strong>Figure 8.</strong> Direct vs. indirect water consumption of US data centers (2023).</p>
+        <p class="figure-title"><strong>Figure 6.</strong> Direct vs. indirect water consumption of US data centers (2023).</p>
         <details class="chart-data-details">
           <summary class="chart-data-summary">
             <span><strong>Data:</strong> LBNL 2024 US Data Center Energy Usage Report </span>
@@ -33,7 +33,7 @@ export const section = `<section class="chart-section" id="water-us" aria-labell
     </div>
     <div class="chart-text">
       <p>Looking only at cooling towers on a data center campus misses more than nine-tenths of the water tied to its operation. On site, US facilities evaporated <strong>66.0 billion liters</strong> in 2023: <strong>84%</strong> of it concentrated in <strong>hyperscale and colocation</strong> facilities (<strong>55.4B L</strong>, versus <strong>10.6B L</strong> in enterprise and internal sites), which works out to roughly <strong>0.38 L per kWh</strong> of facility electricity. Yet generating the <strong>176 TWh</strong> powering those servers required another <strong>4.52 L/kWh</strong> across regional power grids, adding <strong>~795.5 billion liters</strong> off site, for a combined <strong>861.5 billion liters</strong>, or roughly <strong>344,600 Olympic swimming pools</strong>.</p>
-      <p>Looking ahead, LBNL projects that direct on-site water consumption in <strong>hyperscale and colocation</strong> facilities alone could climb from <strong>55.4 billion liters</strong> in 2023 to between <strong>60 and 124 billion liters</strong> per year by <strong>2028</strong>: roughly <strong>24,000 to 49,600 Olympic swimming pools</strong> evaporated on site before even counting the electricity behind them. Further analysis of water demand and a closer US regional focus will be available on our upcoming <a href="../ChillGuysDataVis/time-distribution.html">time &amp; distribution charts page</a>.</p>    </div>
+      <p>Looking ahead, LBNL projects that direct on-site water consumption in <strong>hyperscale and colocation</strong> facilities alone could climb from <strong>55.4 billion liters</strong> in 2023 to between <strong>60 and 124 billion liters</strong> per year by <strong>2028</strong>: roughly <strong>24,000 to 49,600 Olympic swimming pools</strong> evaporated on site before even counting the electricity behind them. The next act moves from national totals down to single models and prompts.</p>    </div>
   </div>
 </section>`;
 

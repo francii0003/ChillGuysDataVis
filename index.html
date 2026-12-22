@@ -12,105 +12,75 @@
   <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Roboto+Slab:wght@400;600;700&amp;display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/story.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script type="module" src="js/story.js"></script>
 </head>
-
 <body>
-  <a class="skip-link" href="#main">Skip to the content</a>
-
-  <header class="site-header">
-    <div class="container site-bar">
-      <a class="site-name" href="index.html">The Hidden Cost of Artificial Intelligence | Chill Guys</a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <ul>
-          <li><a href="index.html" aria-current="page">Introduction</a></li>
-          <li><a href="comparison.html">Comparison</a></li>
-          <li><a href="time-distribution.html">Time &amp; Distribution</a></li>
-          <li><a href="spatial.html">Spatial Data</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main">
-
-    <div class="report-header">
-      <div class="container">
-        <h1>The Hidden Cost of Artificial Intelligence: Energy, Water and Land Behind Every Prompt</h1>
-        <p class="subtitle">Chill Guys: Francesco Frattini, Mattia Di Luca and Mohamad Jaffal</p>
-        <p class="course-line">Data Visualization project, University of Genoa</p>
-        <p class="lead">Every answer from an AI system is produced in a data center, and every data center draws on <strong>electricity, water and land</strong>. This site asks what those costs are, how fast they are growing, and who bears them.</p>
-      </div>
-    </div>
-
-    <section class="report-section" id="project" aria-labelledby="project-title">
-      <div class="container">
-        <h2 id="project-title">1 The project</h2>
-
-        <h3>1.1 Main question</h3>
-        <p class="key-question">What are the environmental costs of the infrastructure behind AI (energy, water and land), and who bears them?</p>
-
-        <p class="prose">Five supporting questions guide the visualizations:</p>
-        <ol class="questions prose">
-          <li>How fast is <strong>data center electricity demand growing</strong>, and what do scenarios project for 2030&ndash;2035?</li>
+<a class="skip-link" href="#main">Skip to the content</a>
+<header class="site-header"><div class="container site-bar"><a class="site-name" href="#main">The Hidden Cost of AI</a>
+<nav class="site-nav" aria-label="Story chapters"><ul><li><a href="#act-energy">The engine</a></li><li><a href="#act-prompt">From training runs to a single prompt</a></li><li><a href="#act-water">It depends</a></li><li><a href="#act-land">On the ground</a></li><li><a href="#act-people">Who pays the price?</a></li><li><a href="#methodology">Methodology</a></li></ul></nav></div><div class="read-progress" aria-hidden="true"><span></span></div></header>
+<main id="main">
+<div class="hero"><div class="container">
+<h1>The Hidden Cost of Artificial Intelligence: Energy, Water and Land Behind Every Prompt</h1>
+<p class="subtitle">Every answer from AI drinks water, draws power and takes up land.</p>
+<p class="lead">In this project we follow that cost from the world’s power grids to a single prompt, then down to the ground and the people who live on it.</p>
+<p class="byline">by Chill Guys: Francesco Frattini, Mattia Di Luca and Mohamad Jaffal. <br>Data Visualization, University of Genoa.</p>
+</div><svg class="landscape" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle class="l-sun" cx="960" cy="60" r="34"/>
+<path class="l-far" d="M0 150C180 70 330 90 480 140S800 60 1200 130V260H0Z"/>
+<path class="l-mid" d="M0 190C220 120 420 210 650 175S1000 120 1200 180V260H0Z"/>
+<g class="l-dc"><path d="M760 150h120v34H760zM890 160h70v24h-70z"/></g>
+<path class="l-near" d="M0 225C200 180 380 250 620 225S980 190 1200 220V260H0Z"/>
+<path class="l-river" d="M850 186C780 205 930 222 760 232S560 240 600 262"/>
+</svg></div>
+<div class="container intro"><p class="key-question">What are the environmental costs of the infrastructure behind AI, and who bears them?</p><ol class="questions prose">
+          <li>How fast is <strong>data center electricity demand growing</strong>, and what do scenarios project for 2030?</li>
           <li>Where are <strong>AI data centers concentrated</strong>, and which countries host them compared with those that benefit from them?</li>
           <li>How much do <strong>training runs of frontier models emit</strong>, and how is this changing over time?</li>
           <li>How much <strong>water does a single AI prompt use</strong>, and why do estimates differ so widely?</li>
           <li>Which regions are most exposed in terms of <strong>local water and energy pressure</strong>, and how do energy mixes differ across countries?</li>
-        </ol>
+        </ol></div>
 
-        <h3>1.2 Who this site is for</h3>
-        <p class="prose">General readers who are curious and informed but not experts, such as students and citizens. Technical terms (data center, TWh, water withdrawal versus consumption) are explained in plain language, and uncertainty is always shown openly.</p>
-
-        <h3>1.3 Data at hand</h3>
-        <p class="prose">The charts rely on multiple public datasets and studies, with each visualization stating its exact scope, timeframe and limitations:</p>
-        <ul class="source-list prose">
-          <li><a href="https://www.iea.org/data-and-statistics/data-product/energy-and-ai">IEA, Energy and AI</a>: electricity consumption of data centers by world region in 2020&ndash;2024, with a Base Case projection to 2030. It covers all data centers, not only those used for AI.</li>
-          <li><a href="https://epoch.ai/data/data-centers">Epoch AI, Frontier Data Centers</a> &amp; <a href="https://epoch.ai/data/ai-models-documentation/downloads">Frontier AI Models</a>: location, power, owners and users of large AI data centers, alongside compute, hardware and training metadata for frontier models.</li>
-          <li><a href="https://ember-energy.org/data/yearly-electricity-data/">Ember, Yearly Electricity Data</a>: electricity generation, mix and carbon intensity of national grids. It shows how clean the power is in the countries that host the data centers.</li>
-          <li><a href="https://eta-publications.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report">Lawrence Berkeley National Laboratory, 2024 United States Data Center Energy Usage Report</a>: US data center electricity use from 2014 with scenarios to 2028, plus direct water consumption estimates.</li>
-          <li><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">Stanford AI Index 2026</a>: trends in frontier model training compute and estimated carbon emissions, hardware efficiency (FLOP/s per watt) and training power draw.</li>
-          <li><a href="https://arxiv.org/abs/2505.09598">How Hungry is AI? Dashboard (Jegham et al., 2025)</a>: per-prompt estimates of direct onsite cooling and indirect electricity-generation water consumption across models and prompt lengths.</li>
-          <li><a href="https://dl.acm.org/doi/10.1145/3632775.3661962">OSF Water Sustainability Dataset (2019&ndash;2023)</a>: hourly/seasonal direct and indirect water usage effectiveness (WUE), weather and grid fuel-mix data across climates in US.</li>
-          <li><a href="https://cleanview.co/data-centers/virginia">Cleanview, Virginia Data Centers (from US Data Center Tracker)</a>: building-level and campus tracking of operating, under-construction, and planned data centers in Virginia (derived from the full US dataset).</li>
-          <li><a href="https://arxiv.org/abs/2304.03271">Li et al. (2023), <em>Making AI Less "Thirsty"</em></a>: methodology and spatial-temporal analysis of direct cooling and indirect electricity-generation water footprint for AI models.</li>
-          <li><a href="https://arxiv.org/abs/2508.15734">Elsworth et al. (2025), <em>Measuring the Environmental Impact of Delivering AI at Google Scale</em></a>: per-prompt energy (0.24 Wh median Gemini Apps text prompt), emissions, and water estimates across hardware, cooling, and overhead.</li>
-        </ul>
-        <p class="note">Most figures on data centers do not separate AI workloads from other uses, and per-prompt water estimates vary with the model, the prompt, the measurement boundary and the location. The visualizations flag these limits where they matter.</p>
-      </div>
-    </section>
-
-    <section class="report-section" id="comparison" aria-labelledby="comparison-title">
-      <div class="container">
-        <h2 id="comparison-title">2 Comparison charts</h2>
-        <p class="prose">Who hosts the infrastructure behind AI, who owns it, and what powers it? This page compares world regions, companies and countries with bar charts, a heatmap, a waffle chart and a few extra views.</p>
-        <p><a class="page-link" href="comparison.html">Open the comparison charts</a></p>
-      </div>
-    </section>
-
-    <section class="report-section" id="time-distribution" aria-labelledby="time-distribution-title">
-      <div class="container">
-        <h2 id="time-distribution-title">3 Time and Distribution charts</h2>
-        <p class="prose">What is the hidden footprint of training and running AI models, across carbon and water, and why do estimates vary so much? A zoom-in look at AI's carbon and water footprint, from frontier training to per-prompt water comparisons and seasonal shifts.</p>
-        <p><a class="page-link" href="time-distribution.html">Open the time and distribution charts</a></p>
-      </div>
-    </section>
-
-    <section class="report-section" id="spatial" aria-labelledby="spatial-title">
-      <div class="container">
-        <h2 id="spatial-title">4 Spatial charts</h2>
-        <p class="prose">How do geographic location, local climate, and regional power grids reshape ideas already explored in earlier charts? These spatial views examine AI water and infrastructure footprints across states and countries.</p>
-        <p><a class="page-link" href="spatial.html">Open the spatial charts</a></p>
-        <p class="note">Additional views coming in later milestones: infographic summaries combining icons and numbers, and an optional network visualization. Once all pages are complete, charts will be reorganised into a single narrative.</p>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p>Data: IEA, Epoch AI, Ember, LBNL, Stanford AI Index 2026, Jegham et Al., OSM, Cleanview, Li et Al., Elsworth et Al.. <br>See each chart for the exact dataset, year and limitations.</p>
-      <p>Chill Guys, Data Visualization project, University of Genoa. Colours and fonts follow the UniGe visual identity (<a href="https://id.unige.it">id.unige.it</a>).</p>
-    </div>
-  </footer>
+<section class="act act-energy" id="act-energy" aria-labelledby="act-energy-title">
+<div class="act-head"><svg class="act-art" viewBox="0 0 400 220" aria-hidden="true"><circle fill="#fff" opacity="0.3" cx="60" cy="52" r="22"/><path fill="#fff" opacity="0.18" d="M0 185C80 150 160 190 250 170S360 165 400 178V220H0Z"/><path fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"  d="M80 190 100 92 120 190M88 150h24M92 124h16M70 104h60M100 92V76"/><path fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"  d="M100 92C150 122 180 118 215 128"/><path fill="#fff" opacity="0.5" d="M215 190v-62h90v62z"/><path fill="#fff" opacity=".85" d="M225 140h12v8h-12zM246 140h12v8h-12zM267 140h12v8h-12zM225 162h12v8h-12zM246 162h12v8h-12zM267 162h12v8h-12z"/><path fill="#fff" opacity="0.65" d="M262 34l-22 40h16l-8 34 28-48h-17z"/></svg><div class="container"><h2 id="act-energy-title">Act I. The engine</h2><p class="act-question">How fast is demand growing, and who owns it?</p><p class="act-bridge">We start with the whole planet: the electricity data centers use today, where it is heading, who controls the machines, and the water behind the power.</p></div></div>
+<div class="scrolly container"><div class="stage" aria-hidden="true"></div><div class="steps"><div class="step" data-show="sq:42:42"><p class="step-big">416 TWh</p><p>Electricity used by the world’s data centers in 2024. Each square is about 10 TWh.</p></div><div class="step" data-show="sq:95:42"><p class="step-big">946 TWh</p><p>Where the IEA Base Case puts them in 2030. The new squares in gold are the extra demand. It is a scenario, not a forecast.</p></div></div></div>
+<div class="slot" data-chart="waffle"></div><div class="slot" data-chart="bar"></div><div class="slot" data-chart="grouped"></div><div class="slot" data-chart="packing"></div><div class="slot" data-chart="sankey"></div><div class="slot" data-chart="water_us"></div>
+</section>
+<section class="act act-prompt" id="act-prompt" aria-labelledby="act-prompt-title">
+<div class="act-head"><svg class="act-art" viewBox="0 0 400 220" aria-hidden="true"><path fill="#fff" opacity="0.4" d="M44 66h84v32H44zM44 104h84v32H44zM44 142h84v32H44z"/><circle fill="#fff" opacity="0.9" cx="60" cy="82" r="4"/><circle fill="#fff" opacity="0.9" cx="60" cy="120" r="4"/><circle fill="#fff" opacity="0.9" cx="60" cy="158" r="4"/><path fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 11" d="M140 120H214"/><path fill="#fff" opacity="0.45" d="M226 66h108a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14h-72l-26 22v-22h-10a14 14 0 0 1-14-14V80a14 14 0 0 1 14-14Z"/><circle fill="#fff" opacity="0.9" cx="256" cy="103" r="6"/><circle fill="#fff" opacity="0.9" cx="280" cy="103" r="6"/><circle fill="#fff" opacity="0.9" cx="304" cy="103" r="6"/><path fill="#fff" opacity="0.18" d="M0 200C100 186 300 206 400 192V220H0Z"/></svg><div class="container"><h2 id="act-prompt-title">Act II. From training runs to a single prompt</h2><p class="act-question">What does it cost to build a model, and to ask it something?</p><p class="act-bridge">The same infrastructure, seen up close: first the training of frontier models, then the energy, carbon and water of the answers we request every day.</p></div></div>
+<div class="scrolly container"><div class="stage" aria-hidden="true"></div><div class="steps"><div class="step" data-show="glass:1"><p class="step-big">1 glass</p><p>One medium-length prompt to OpenAI o3-pro: about 189 mL of water.</p></div><div class="step" data-show="glass:10"><p class="step-big">Almost 10 glasses</p><p>Ten such prompts, as in one study or coding session: about 1.89 L.</p></div></div></div>
+<div class="slot" data-chart="scatter_training"></div><div class="slot" data-chart="prompt_energy_carbon"></div><div class="slot" data-chart="prompt_water"></div><div class="slot" data-chart="openai_o3pro"></div>
+</section>
+<section class="act act-water" id="act-water" aria-labelledby="act-water-title">
+<div class="act-head"><svg class="act-art" viewBox="0 0 400 220" aria-hidden="true"><circle fill="#fff" opacity="0.35" cx="80" cy="70" r="24"/><path fill="#fff" opacity="0.5" d="M190 104a24 24 0 0 1 46-8 20 20 0 0 1 4 40h-52a16 16 0 0 1 2-32Z"/><path fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"  d="M200 150l-5 14M218 150l-5 14M236 150l-5 14"/><path fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"  d="M330 192V104M330 104V62M330 104l34 20M330 104l-34 20"/><path fill="none" stroke="#fff" stroke-opacity="0.4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"  d="M0 196q33-16 66 0t66 0 66 0 66 0 66 0 70 0"/></svg><div class="container"><h2 id="act-water-title">Act III. It depends</h2><p class="act-question">Why do estimates vary so much?</p><p class="act-bridge">The same prompt does not weigh the same everywhere. The power grid, the weather and the season all change its footprint.</p></div></div>
+<div class="scrolly container"><div class="stage" aria-hidden="true"></div><div class="steps"><div class="step" data-show="drop:1"><p class="step-big">Same question</p><p>GPT-3, the same request. In Ireland it needs this much water.</p></div><div class="step" data-show="drop:7"><p class="step-big">6.7 times more</p><p>In Washington State the same request needs 6.7 times the water, about seven drops for Ireland’s one.</p></div></div></div>
+<div class="slot" data-chart="heatmap"></div><div class="slot" data-chart="stacked"></div><div class="slot" data-chart="M9_CO2_World"></div><div class="slot" data-chart="M8_GPT_Water"></div><div class="slot" data-chart="wue_seasonal"></div><div class="slot" data-chart="wue_seasonal_circular"></div><div class="slot" data-chart="wue_distribution"></div><div class="slot" data-chart="temp_ridgeline"></div>
+</section>
+<section class="act act-land" id="act-land" aria-labelledby="act-land-title">
+<div class="act-head"><svg class="act-art" viewBox="0 0 400 220" aria-hidden="true"><path fill="#fff" opacity="0.18" d="M0 185C80 150 160 190 250 170S360 165 400 178V220H0Z"/><path fill="#fff" opacity="0.5" d="M190 176v-40h40v40zM236 176v-58h46v58zM288 176v-34h36v34z"/><circle fill="#fff" opacity="0.4" cx="80" cy="148" r="22"/><path fill="#fff" opacity="0.4" d="M76 166h8v26h-8z"/><circle fill="#fff" opacity="0.3" cx="135" cy="160" r="14"/><path fill="#fff" opacity=".75" fill-rule="evenodd" d="M259 24a18 18 0 0 0-18 18c0 14 18 34 18 34s18-20 18-34a18 18 0 0 0-18-18zm0 26a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/></svg><div class="container"><h2 id="act-land-title">Act IV. On the ground</h2><p class="act-question">What happens to a territory? The case of Virginia</p><p class="act-bridge">From global averages to one place: where data centers are multiplying, what surrounds them, and how the land surface has changed since 2014.</p></div></div>
+<div class="scrolly container"><div class="stage" aria-hidden="true"></div><div class="steps"><div class="step" data-show="dot:355"><p class="step-big">355 operating</p><p>Each dot is a data center project in Virginia tracked by Cleanview.</p></div><div class="step" data-show="dot:472"><p class="step-big">117 being built</p><p>Projects under construction join them.</p></div><div class="step" data-show="dot:902"><p class="step-big">430 more planned</p><p>And these are announced but not yet built. Another 30 were canceled.</p></div></div></div>
+<div class="slot" data-chart="M1_Virginia"></div><div class="slot" data-chart="M2_Local_Context"></div><div class="slot" data-chart="M3_Thermal_Footprint"></div><div class="slot" data-chart="M5_Proximity"></div><div class="slot" data-chart="M6_Annual"></div>
+</section>
+<section class="act act-people" id="act-people" aria-labelledby="act-people-title">
+<div class="act-head"><svg class="act-art" viewBox="0 0 400 220" aria-hidden="true"><path fill="#fff" opacity="0.18" d="M0 190C100 172 260 196 400 180V220H0Z"/><path fill="#fff" opacity="0.4" d="M40 190v-40l32-26 32 26v40z"/><path fill="#fff" opacity="0.3" d="M120 190v-30l26-20 26 20v30z"/><circle fill="#fff" opacity="0.55" cx="236" cy="128" r="9"/><path fill="#fff" opacity="0.55" d="M222 190v-28a14 14 0 0 1 28 0v28z"/><circle fill="#fff" opacity="0.55" cx="274" cy="140" r="7"/><path fill="#fff" opacity="0.55" d="M263 190v-20a11 11 0 0 1 22 0v20z"/><circle fill="#fff" opacity="0.55" cx="312" cy="132" r="8"/><path fill="#fff" opacity="0.55" d="M299 190v-24a13 13 0 0 1 26 0v24z"/><path fill="#fff" opacity="0.5" d="M356 44s-16 20-16 32a16 16 0 0 0 32 0c0-12-16-32-16-32Z"/></svg><div class="container"><h2 id="act-people-title">Act V. Who pays the price?</h2><p class="act-question">Land, water and communities</p><p class="act-bridge">The last question is about people: who receives the benefits, and who lives with the costs.</p></div></div>
+<div class="scrolly container"><div class="stage" aria-hidden="true"></div><div class="steps"><div class="step" data-show="ring:1"><p class="step-big">Land</p><p>Server halls, power lines and substations take up space.</p></div><div class="step" data-show="ring:2"><p class="step-big">Water</p><p>Cooling can compete with what people need every day.</p></div><div class="step" data-show="ring:3"><p class="step-big">Communities</p><p>Those who carry the risk often have little say.</p></div></div></div>
+<div class="slot" data-chart="Territory_People"></div>
+</section>
+<section class="methodology" id="methodology" aria-labelledby="methodology-title"><div class="container">
+<h2 id="methodology-title">Methodology</h2>
+<h3>Team</h3><ul class="team"><li><strong>Francesco Frattini</strong><span class="role"><!-- role --></span></li><li><strong>Mattia Di Luca</strong><span class="role"><!-- role --></span></li><li><strong>Mohamad Jaffal</strong><span class="role"><!-- role --></span></li></ul><h3>Data sources</h3>
+<div class="sources"><div class="source-group g-energy"><h4>Energy and power grids</h4><ul><li><a href="https://www.iea.org/data-and-statistics/data-product/energy-and-ai">IEA, Energy and AI</a><span>Data center electricity by region, 2020–2024, and Base Case to 2030</span></li><li><a href="https://ember-energy.org/data/yearly-electricity-data/">Ember, Yearly Electricity Data</a><span>Generation mix and carbon intensity of national grids</span></li><li><a href="https://eta-publications.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report">LBNL, 2024 US Data Center Energy Usage Report</a><span>US electricity use, direct water use, scenarios to 2028</span></li></ul></div><div class="source-group g-prompt"><h4>Models and prompts</h4><ul><li><a href="https://epoch.ai/data/data-centers">Epoch AI, Frontier Data Centers</a><span>Location, power, owners and users of AI data centers</span></li><li><a href="https://epoch.ai/data/ai-models-documentation/downloads">Epoch AI, AI Models</a><span>Compute, hardware and training metadata</span></li><li><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">Stanford AI Index 2026</a><span>Training compute, emissions and hardware efficiency</span></li><li><a href="https://arxiv.org/abs/2505.09598">Jegham et al. (2025), How Hungry is AI?</a><span>Energy, carbon and water per prompt</span></li><li><a href="https://arxiv.org/abs/2508.15734">Elsworth et al. (2025), Google</a><span>Median Gemini text prompt: 0.24 Wh</span></li></ul></div><div class="source-group g-water"><h4>Water</h4><ul><li><a href="https://arxiv.org/abs/2304.03271">Li et al. (2023), Making AI Less “Thirsty”</a><span>Direct and indirect water footprint by location</span></li><li><a href="https://dl.acm.org/doi/10.1145/3632775.3661962">OSF Water Sustainability Dataset (2019–2023)</a><span>Hourly WUE, weather and fuel mix in US cities</span></li></ul></div><div class="source-group g-land"><h4>Land and territory</h4><ul><li><a href="https://cleanview.co/data-centers/virginia">Cleanview, Virginia Data Centers</a><span>Operating, planned and under-construction projects</span></li><li><a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands">USGS Landsat 8, Collection 2 Level 2</a><span>Summer land surface temperature</span></li><li><a href="https://esa-worldcover.org/en/data-access">ESA WorldCover</a><span>Land cover classes</span></li><li><a href="https://www.usgs.gov/centers/eros/science/annual-nlcd-data-access">Annual NLCD</a><span>US land cover, where available</span></li></ul></div></div>
+<h3>Cleaning and imputation</h3><br>
+<div class="method-table" tabindex="0" role="region" aria-label="Cleaning and imputation decisions"><table><thead><tr><th scope="col">Area / Figure</th><th scope="col">What we fixed, assumed or left out</th></tr></thead><tbody><tr><th scope="row">No synthetic imputation</th><td>Missing telemetry, such as countries without 2024 Ember grid records or sites lacking public PUE, WUE or EWIF values, is left unestimated and visually marked (gray or hatched) rather than filled with proxies.</td></tr><tr><th scope="row">Schemas, codes &amp; units</th><td>Tables were aligned across ISO/FIPS identifiers, reporting years and units (TWh, MW, gCO<sub>2</sub>e/kWh, L/kWh and mL per prompt), keeping flow metrics separate from instantaneous capacity.</td></tr><tr><th scope="row">Spatial &amp; footprint checks</th><td>Virginia records from Cleanview were grouped by project status and matched to Landsat 8 thermal and land-cover layers (ESA WorldCover / NLCD) only where footprints overlapped.</td></tr><tr><th scope="row">Text &amp; citation hygiene</th><td>Country names, source labels and footnotes were normalized across CSV slices, tooltips and reference lists so every figure points back to its exact timeframe and boundary.</td></tr><tr><th scope="row">Fig. 1–2</th><td>IEA regions overlap, so “Rest of Asia Pacific” is Asia Pacific minus China and “Rest of the world” is the remainder. The IEA table is rounded to whole TWh, and waffle squares are rounded, so a count can differ by one.</td></tr><tr><th scope="row">Fig. 3–4</th><td>Epoch AI, operating sites only. When a site has several users, its power is split equally. Small companies are grouped as “Other”, Google includes DeepMind, and sites with no known owner stay visible as “Unknown”.</td></tr><tr><th scope="row">Fig. 5–6</th><td>The 4,000 TWh US baseline is implied (176 TWh ÷ 0.044). The national grid mix is applied to data center load because facility-level power purchase agreements are not disclosed. Water intensities and shares are derived from LBNL totals, and pool equivalents (2.5 million L) are only a scale conversion.</td></tr><tr><th scope="row">Fig. 7</th><td>Compute is reported for 80 of 138 models. CO₂e comes from the Stanford AI Index for 10 matched models only. Missing values are left out, not estimated.</td></tr><tr><th scope="row">Fig. 8–10</th><td>Top 15 models per release year (30 rows). A “medium prompt” is about 1,000 input and 1,000 output tokens. In Fig. 10 the other scenarios are scaled proportionally by tokens from the medium case.</td></tr><tr><th scope="row">Fig. 11–12</th><td>Ember global file. Countries with only planned data centers are excluded from the heatmap, regional values are weighted by generation, and small sources are grouped as “Other”.</td></tr><tr><th scope="row">Map 1</th><td>CO₂ per prompt = 0.24 Wh × 2024 grid intensity. No extra PUE is added, because Google’s figure already includes overhead. Countries without 2024 grid data stay gray.</td></tr><tr><th scope="row">Map 2</th><td>A place is colored only when PUE, on-site WUE and grid water intensity all exist. We add no estimates, so missing places show as “no data”.</td></tr><tr><th scope="row">Fig. 13–15</th><td>Hourly OSF records (2019–2023, 58 US cities) aggregated by script into monthly values and per-city statistics. Each ridge is scaled to its own peak.</td></tr><tr><th scope="row">Map 3–7</th><td>Cleanview lists 932 Virginia projects: 927 have coordinates and 832 a reported capacity. Satellite comparisons use only cells valid in all 11 summers, with no interpolation.</td></tr><tr><th scope="row">Act V</th><td>Thirteen documented cases from named reports. They illustrate the problem and are not a representative sample.</td></tr></tbody></table></div>
+<h3>Processing and analysis</h3>
+<ul class="method-list"><li class="g-prompt"><h4>1 - Questions to sources</h4><p>Starting from our five guiding questions, we searched public datasets and papers online, reviewing them independently and through brainstorming sessions with Gemini.</p></li><li class="g-water"><h4>2 - Curated data folder &amp; scripts folder</h4><p>Downloaded reports (PDF) and tables (CSV) were filtered using Python scripts (in the <code>scripts/</code> directory), one per chart, generating the cleaned CSVs in the <code>data/</code> folder, with Gemini’s help to analyze which raw data actually mattered.</p></li><li class="g-land"><h4>3 - Iterative build &amp; refactor</h4><p>Human judgment drove the process throughout, supported by Gemini and Codex for the early architecture and charts, and by Claude for the final story layout, scrollytelling and refactoring.</p></li><li class="g-energy"><h4>4 - Narrative &amp; QA pass</h4><p>We reordered the charts from chart-type buckets into five narrative acts, paired Virginia with territory/justice cases, and verified responsive layouts and interactions across views.</p></li><li class="g-water"><h4>Derived metrics</h4><p>While many CSV figures come directly from raw sources, others were recomputed with formulas to highlight what mattered most, such as water per prompt = 0.004 kWh × (on-site WUE + PUE × grid water intensity) after Li et al., CO₂ per prompt = 0.24 Wh × grid carbon intensity, and regional intensities weighted by each country’s generation.</p></li></ul>
+<h3>Limitations</h3>
+<ul class="method-list"><li class="g-energy"><h4>Generic “data center” totals</h4><p>In <a href="#act-energy">Act I’s opening visualizations</a> (starting with the <a href="#act-energy">waffle chart / Figure 1</a> and early electricity comparisons), “data center” covers all workloads—storage, enterprise IT, streaming and general compute—not AI alone.</p></li><li class="g-prompt"><h4>Partial frontier coverage</h4><p>In the <a href="#act-energy">capacity-packing chart (Figure 4)</a>, markers reflect only the facilities tracked in the Epoch AI dataset (skewed toward disclosed large AI campuses), not every site on Earth.</p></li><li class="g-water"><h4>Gaps &amp; scenario sensitivity</h4><p>Facility-level water disclosure remains sparse, per-prompt footprints swing with model size, reasoning tokens and climate, and 2028–2030 projections are conditional scenarios rather than forecasts.</p></li><li class="g-land"><h4>Local vs. national averages</h4><p>Grid intensities, water factors and qualitative case studies capture snapshots or documented flashpoints, so they cannot predict every municipal permit, cooling retrofit or watershed trade-off.</p></li><li class="g-prompt"><h4>Estimates are not comparable</h4><p>Per-prompt results depend on model, prompt length, cooling, grid and each study’s measurement boundary, so figures from different papers should not be added or ranked. Embodied hardware emissions are excluded.</p></li><li class="g-water"><h4>Maps are what-ifs, and sparse</h4><p>Map 1 applies average grids to one prompt and does not show where a model runs. Map 2 colors few places because Microsoft stopped publishing site-level PUE and WUE. US data dominate the water and Virginia analyses.</p></li><li class="g-land"><h4>Satellite proxies</h4><p>Surface temperature is not air temperature, and weather and observation dates differ between summers. Places 5 km or more away are not a matched industrial control, so a difference does not prove a cause.</p></li></ul></div>
+</section>
+</main>
+<footer class="site-footer"><div class="container"><p>Chill Guys: Francesco Frattini, Mattia Di Luca and Mohamad Jaffal. Data Visualization project, University of Genoa.</p><p>Data: IEA, Epoch AI, Ember, LBNL, Stanford AI Index 2026, Jegham et al., Li et al., Elsworth et al., OSF, Cleanview, NVRC, USGS, ESA.</p></div></footer>
+<a class="to-top" href="#main" aria-label="Back to top">↑</a>
 </body>
 </html>

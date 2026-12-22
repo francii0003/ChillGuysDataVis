@@ -10,7 +10,7 @@ export const section = `<section class="chart-section" id="heatmap" aria-labelle
         <p class="chart-placeholder">Loading chart…</p>
       </div>
       <figcaption class="figure-caption">
-        <p class="figure-title"><strong>Figure 4.</strong> Carbon intensity of electricity generation by area and year, 2015-2025.</p>
+        <p class="figure-title"><strong>Figure 11.</strong> Carbon intensity of electricity generation by area and year, 2015-2025.</p>
         <details class="chart-data-details">
           <summary class="chart-data-summary">
             <span><strong>Data:</strong> Ember, 2015-2025</span>
@@ -30,8 +30,9 @@ export const section = `<section class="chart-section" id="heatmap" aria-labelle
     </div>
     <div class="chart-text">
       <p>It is a real step forward, though there is still a long road to zero: almost everywhere the curve trends downward, but at very different speeds. Low-carbon leaders like <strong>Norway (28 g)</strong>, <strong>Sweden (35 g)</strong>, and <strong>France (41 g)</strong> already sit near zero thanks to hydro, wind, and nuclear. <br>Major economies in transition like <strong>China (down from 670 to 528 g)</strong> and the <strong>United States (from 505 to 384 g)</strong> started high and are steadily cutting the share of fossil fuels, while fossil-heavy grids such as <strong>Uzbekistan (1,000 g)</strong>, <strong>Kazakhstan (813 g)</strong>, and <strong>South Africa (699 g)</strong> remain far higher.</p>
+      <p>The United States is a useful reminder: its grid emitted <strong>384 g</strong> per kWh in 2025, but, as the flow in <a href="#sankey">Figure 5</a> showed for 2023, around 59% of its electricity still came from fossil and other sources, and that is the grid feeding the data centers we traced there.</p>
       <p>Progress is real, yet the carbon cost per unit of electricity remains substantial. Until grids move much closer to zero, <strong>every kilowatt-hour drawn by data centers</strong> (and by the AI workloads running inside them) still carries significant emissions, especially where coal or gas still dominate.</p>
-      <p>So we move from how dirty the grid is to how power is made: carbon intensity is falling across most regions, but what is driving the decline? <a href="#stacked">The next chart</a> opens the hood on the global power mix to see how fast solar and wind are gaining ground against coal and gas.</p>
+      <p>So we move from how dirty the grid is to how power is made: carbon intensity is falling across most regions, but what is driving the decline? <a href="#stacked">Figure 12</a> opens the hood on the global power mix to see how fast solar and wind are gaining ground against coal and gas.</p>
     </div>
   </div>
 </section>`;

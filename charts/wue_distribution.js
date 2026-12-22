@@ -121,7 +121,7 @@ export async function render(sectionRoot) {
   const legendEl = root.append("div").attr("class", "fig13-legend");
   const stage = root.append("div").attr("class", "fig14-stage wue-chart-stage");
 
-  // Hover pill (city name only) + Click callout (Figure 9 style)
+  // Hover pill (city name only) + Click callout (Figure 7 style)
   const hoverBubble = root.append("div")
     .attr("class", "fig09-hover-bubble fig14-hover-pill")
     .style("opacity", 0);
@@ -353,7 +353,7 @@ export async function render(sectionRoot) {
           .attr("stroke-width", 1.5);
       }
 
-      // Hover shows only city name; click opens Figure 9 style callout
+      // Hover shows only city name; click opens Figure 7 style callout
       grp.append("rect")
         .attr("class", "fig14-hit")
         .style("cursor", "pointer")
